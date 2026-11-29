@@ -1,0 +1,249 @@
+// Experiment 5(A)
+// Stack Implementation Using Array
+
+import java.util.Scanner;
+
+public class ArrayStack {
+
+    private int[] stack;
+    private int top;
+    private int capacity;
+
+    // Constructor
+    public ArrayStack(int capacity) {
+
+        this.capacity = capacity;
+
+        stack = new int[capacity];
+
+        top = -1;
+    }
+
+    // Check whether stack is empty
+    public boolean isEmpty() {
+
+        return top == -1;
+    }
+
+    // Check whether stack is full
+    public boolean isFull() {
+
+        return top == capacity - 1;
+    }
+
+    // Push operation
+    public void push(int value) {
+
+        if (isFull()) {
+
+            System.out.println("Stack Overflow!");
+
+            return;
+        }
+
+        stack[++top] = value;
+
+        System.out.println(
+            value + " pushed into the stack."
+        );
+    }
+
+    // Pop operation
+    public void pop() {
+
+        if (isEmpty()) {
+
+            System.out.println("Stack Underflow!");
+
+            return;
+        }
+
+        int value = stack[top--];
+
+        System.out.println(
+            value + " popped from the stack."
+        );
+    }
+
+    // Peek operation
+    public void peek() {
+
+        if (isEmpty()) {
+
+            System.out.println("Stack is empty.");
+
+            return;
+        }
+
+        System.out.println(
+            "Top element: " + stack[top]
+        );
+    }
+
+    // Display operation
+    public void display() {
+
+        if (isEmpty()) {
+
+            System.out.println("Stack is empty.");
+
+            return;
+        }
+
+        System.out.println(
+            "Stack elements (Top to Bottom):"
+        );
+
+        for (int i = top; i >= 0; i--) {
+
+            System.out.println(stack[i]);
+        }
+    }
+
+    // Return current stack size
+    public int size() {
+
+        return top + 1;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter stack capacity: ");
+
+        int capacity = sc.nextInt();
+
+        if (capacity <= 0) {
+
+            System.out.println("Invalid capacity.");
+
+            sc.close();
+
+            return;
+        }
+
+        ArrayStack s = new ArrayStack(capacity);
+
+        int choice;
+
+        do {
+
+            System.out.println("\n--- STACK MENU ---");
+
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Size");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print(
+                        "Enter element: "
+                    );
+
+                    int value = sc.nextInt();
+
+                    s.push(value);
+
+                    break;
+
+                case 2:
+
+                    s.pop();
+
+                    break;
+
+                case 3:
+
+                    s.peek();
+
+                    break;
+
+                case 4:
+
+                    s.display();
+
+                    break;
+
+                case 5:
+
+                    System.out.println(
+                        "Stack size: " + s.size()
+                    );
+
+                    break;
+
+                case 6:
+
+                    System.out.println(
+                        "Exiting program."
+                    );
+
+                    break;
+
+                default:
+
+                    System.out.println(
+                        "Invalid choice."
+                    );
+            }
+
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
+
+
+Sample output
+Enter stack capacity: 3
+
+--- STACK MENU ---
+1. Push
+2. Pop
+3. Peek
+4. Display
+5. Size
+6. Exit
+Enter your choice: 1
+Enter element: 10
+10 pushed into the stack.
+
+Enter your choice: 1
+Enter element: 20
+20 pushed into the stack.
+
+Enter your choice: 1
+Enter element: 30
+30 pushed into the stack.
+
+Enter your choice: 4
+Stack elements (Top to Bottom):
+30
+20
+10
+
+Enter your choice: 3
+Top element: 30
+
+Enter your choice: 1
+Enter element: 40
+Stack Overflow!
+
+Enter your choice: 2
+30 popped from the stack.
+
+Enter your choice: 5
+Stack size: 2
+
+Enter your choice: 6
+Exiting program.
