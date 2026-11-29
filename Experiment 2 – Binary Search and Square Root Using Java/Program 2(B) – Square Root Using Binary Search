@@ -97,3 +97,36 @@ public class SquareRoot {
         sc.close();
     }
 }
+
+
+
+
+Sample output 1 – Perfect square
+Enter a number: 25
+Integer Square Root: 5
+Decimal Square Root: 5.000000
+
+
+Sample output 2 – Non-perfect square
+Enter a number: 27
+Integer Square Root: 5
+Decimal Square Root: 5.196152
+
+
+Sample output 3 – Negative number
+Enter a number: -16
+Square root is not real for negative numbers.
+
+
+Square Root dry run
+For input 27:
+Iteration	Low	High	Mid	Mid²	Decision
+1	0	27	13	169	Search left
+2	0	12	6	36	Search left
+3	0	5	2	4	Store 2, search right
+4	3	5	4	16	Store 4, search right
+5	5	5	5	25	Store 5, search right
+
+The search terminates when low becomes 6 and high remains 5.
+
+Integer Square Root = 5
