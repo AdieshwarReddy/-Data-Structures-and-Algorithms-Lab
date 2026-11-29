@@ -1,0 +1,13 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 10_Graph_Traversal
+
+
+Program 10(A):
+javac DFS.java
+java DFS
+
+
+Program 10(B):
+javac BFS.java
+java BFS
