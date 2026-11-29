@@ -1,0 +1,13 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 09_Binary_Search_Tree
+
+
+Program 9(A):
+javac BinarySearchTree.java
+java BinarySearchTree
+
+
+Program 9(B):
+javac BalancedTree.java
+java BalancedTree
