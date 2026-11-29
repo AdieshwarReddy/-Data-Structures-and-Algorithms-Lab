@@ -1,0 +1,241 @@
+## Experiment 7: Singly Linked List and Linked List Stack
+
+**Q1. What is a linked list?**
+
+Ans: A linear data structure consisting of nodes connected using references.
+
+**Q2. What is a node?**
+
+Ans: An individual element of a linked list containing data and one or more references.
+
+**Q3. What is a Singly Linked List?**
+
+Ans: A linked list in which each node contains data and a reference to the next node.
+
+**Q4. What are the components of a singly linked list node?**
+
+Ans: Data and next reference.
+
+**Q5. What is head?**
+
+Ans: A reference that points to the first node of the linked list.
+
+**Q6. What is the initial value of head?**
+
+Ans: null.
+
+**Q7. What does the last node of a Singly Linked List point to?**
+
+Ans: null.
+
+**Q8. How do you identify an empty linked list?**
+
+Ans: By checking whether head is null.
+
+**Q9. What are the different types of linked lists?**
+
+Ans: Singly Linked List, Doubly Linked List, Circular Singly Linked List and Circular Doubly Linked List.
+
+**Q10. What is the main difference between an array and a linked list?**
+
+Ans: Arrays have fixed length after allocation and support direct indexing, while linked lists consist of dynamically connected nodes.
+
+**Q11. Does a linked list require contiguous memory?**
+
+Ans: No.
+
+**Q12. What is dynamic memory allocation?**
+
+Ans: Allocating memory during program execution according to the requirements of the program.
+
+**Q13. Which keyword creates a new object in Java?**
+
+Ans: new.
+
+**Q14. How do you insert a node at the beginning?**
+
+Ans: Set newNode.next to head and update head to newNode.
+
+**Q15. What is the time complexity of insertion at the beginning?**
+
+Ans: O(1).
+
+**Q16. How do you insert a node at the end?**
+
+Ans: Traverse to the last node and connect its next reference to the new node.
+
+**Q17. What is the time complexity of insertion at the end in this implementation?**
+
+Ans: O(n), because no tail reference is maintained.
+
+**Q18. How can insertion at the end be performed in O(1) time?**
+
+Ans: By maintaining a tail reference to the last node.
+
+**Q19. How do you insert a node at a specified position?**
+
+Ans: Traverse to the previous node and update the next references to include the new node.
+
+**Q20. What is the time complexity of insertion at an arbitrary position?**
+
+Ans: O(n), including traversal.
+
+**Q21. How do you delete the first node?**
+
+Ans: Update head to head.next.
+
+**Q22. What is the time complexity of deleting the first node?**
+
+Ans: O(1).
+
+**Q23. How do you delete the last node?**
+
+Ans: Traverse to the second-last node and set its next reference to null.
+
+**Q24. What is the time complexity of deleting the last node?**
+
+Ans: O(n).
+
+**Q25. How do you delete a node by value?**
+
+Ans: Locate the node and update the previous node's next reference to bypass it.
+
+**Q26. What happens when the only node is deleted?**
+
+Ans: The head reference becomes null.
+
+**Q27. What is linked list traversal?**
+
+Ans: Visiting each node sequentially by following next references.
+
+**Q28. What is the time complexity of linked list traversal?**
+
+Ans: O(n).
+
+**Q29. Which searching technique is commonly used in a Singly Linked List?**
+
+Ans: Linear search.
+
+**Q30. What is the time complexity of searching a linked list?**
+
+Ans: O(n) in the worst case.
+
+**Q31. Can a Singly Linked List provide constant-time random access?**
+
+Ans: No. Accessing an arbitrary position requires sequential traversal.
+
+**Q32. Can a Singly Linked List store duplicate values?**
+
+Ans: Yes.
+
+**Q33. Which duplicate is removed by deleteValue() in this experiment?**
+
+Ans: The first occurrence of the specified value.
+
+**Q34. What is the storage complexity of a linked list containing n nodes?**
+
+Ans: O(n).
+
+**Q35. What are the advantages of linked lists?**
+
+Ans: Dynamic growth, efficient insertion and deletion at the beginning, and no requirement for contiguous memory.
+
+**Q36. What are the disadvantages of linked lists?**
+
+Ans: Reference overhead, sequential access and more complex reference management.
+
+**Q37. What is a self-referential class?**
+
+Ans: A class containing a field that refers to an object of the same class.
+
+**Q38. Is the Node class self-referential?**
+
+Ans: Yes, because it contains a Node reference called next.
+
+**Q39. What is garbage collection in Java?**
+
+Ans: Automatic reclamation of memory occupied by objects that are no longer reachable.
+
+**Q40. Is manual memory deallocation required in Java?**
+
+Ans: No. Java manages object memory through garbage collection.
+
+**Q41. What is a stack?**
+
+Ans: A linear data structure that follows the Last In First Out principle.
+
+**Q42. What is the full form of LIFO?**
+
+Ans: Last In First Out.
+
+**Q43. Can a stack be implemented using a linked list?**
+
+Ans: Yes.
+
+**Q44. Which node represents the top of a linked list stack?**
+
+Ans: The first node of the linked list.
+
+**Q45. How is push implemented using a linked list?**
+
+Ans: By inserting a new node at the beginning of the linked list.
+
+**Q46. How is pop implemented using a linked list?**
+
+Ans: By removing the first node and updating top to top.next.
+
+**Q47. What is the time complexity of push in a linked list stack?**
+
+Ans: O(1).
+
+**Q48. What is the time complexity of pop?**
+
+Ans: O(1).
+
+**Q49. What is the time complexity of peek?**
+
+Ans: O(1).
+
+**Q50. How do you check whether a linked list stack is empty?**
+
+Ans: By checking whether top is null.
+
+**Q51. What is stack underflow?**
+
+Ans: Attempting to remove an element from an empty stack.
+
+**Q52. Does a linked list stack require a predefined capacity?**
+
+Ans: No.
+
+**Q53. Can a linked list stack run out of memory?**
+
+Ans: Yes. Its growth is limited by available memory.
+
+**Q54. What is the main advantage of a linked list stack over a fixed array stack?**
+
+Ans: It can grow dynamically without requiring a predefined capacity.
+
+**Q55. What is the disadvantage of a linked list stack?**
+
+Ans: Each node requires additional reference storage and dynamic object allocation.
+
+**Q56. Why is insertion at the beginning preferred for implementing a stack?**
+
+Ans: Because both insertion and deletion at the beginning can be performed in O(1) time.
+
+**Q57. How is stack size maintained in this experiment?**
+
+Ans: A size variable is incremented during push and decremented during successful pop.
+
+**Q58. What is the time complexity of obtaining stack size in this implementation?**
+
+Ans: O(1).
+
+**Q59. What are the applications of a linked list stack?**
+
+Ans: Expression evaluation, backtracking, DFS, undo operations and syntax parsing.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement a Singly Linked List and a Stack using Linked List in Java and understand dynamic node creation, insertion, deletion, traversal and LIFO operations.
