@@ -1,0 +1,123 @@
+// Experiment 2(A)
+// Binary Search Using Java
+
+import java.util.Scanner;
+
+public class BinarySearch {
+
+    public static int binarySearch(int[] arr, int key) {
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            if (arr[mid] == key) {
+                return mid;
+            }
+
+            else if (arr[mid] < key) {
+                low = mid + 1;
+            }
+
+            else {
+                high = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    public static boolean isSorted(int[] arr) {
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] < arr[i - 1]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        if (n < 0) {
+            System.out.println("Invalid array size.");
+            sc.close();
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        System.out.println(
+            "Enter elements in ascending order:"
+        );
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        if (!isSorted(arr)) {
+
+            System.out.println(
+                "Error: Array must be sorted."
+            );
+
+            sc.close();
+            return;
+        }
+
+        System.out.print("Enter search key: ");
+        int key = sc.nextInt();
+
+        int result = binarySearch(arr, key);
+
+        if (result == -1) {
+
+            System.out.println("Element not found.");
+
+        } else {
+
+            System.out.println(
+                "Element found at index: " + result
+            );
+
+            System.out.println(
+                "Element found at position: " + (result + 1)
+            );
+        }
+
+        sc.close();
+    }
+
+
+Sample output 1 – Element found
+Enter number of elements: 7
+Enter elements in ascending order:
+10 20 30 40 50 60 70
+Enter search key: 60
+Element found at index: 5
+Element found at position: 6
+
+Sample output 2 – Element not found
+Enter number of elements: 5
+Enter elements in ascending order:
+10 20 30 40 50
+Enter search key: 35
+Element not found.
+
+
+Sample output 3 – Unsorted array
+Enter number of elements: 5
+Enter elements in ascending order:
+30 10 50 20 40
+Error: Array must be sorted.
+}
