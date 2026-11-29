@@ -1,0 +1,241 @@
+## Experiment 1: Linear Search and Substring Search
+
+**Q1. What is searching?**
+
+Ans: Searching is the process of locating a particular element within a collection of data.
+
+**Q2. What is Linear Search?**
+
+Ans: Linear Search is an algorithm that examines elements sequentially until the required element is found.
+
+**Q3. What is another name for Linear Search?**
+
+Ans: Sequential Search.
+
+**Q4. Does Linear Search require sorted data?**
+
+Ans: No. It works on both sorted and unsorted data.
+
+**Q5. What is a search key?**
+
+Ans: The value that must be located within a collection.
+
+**Q6. What is the best-case time complexity of Linear Search?**
+
+Ans: O(1).
+
+**Q7. When does the best case occur?**
+
+Ans: When the required element is present at the first index.
+
+**Q8. What is the worst-case time complexity of Linear Search?**
+
+Ans: O(n).
+
+**Q9. When does the worst case occur?**
+
+Ans: When the element is at the last position or is absent.
+
+**Q10. What is the average-case time complexity of Linear Search?**
+
+Ans: O(n).
+
+**Q11. What is the auxiliary space complexity of Linear Search?**
+
+Ans: O(1).
+
+**Q12. What does Linear Search return when the element is absent?**
+
+Ans: The implemented program returns -1.
+
+**Q13. What is an array?**
+
+Ans: A fixed-length collection of elements of the same declared type accessed using indices.
+
+**Q14. What is an array index?**
+
+Ans: A numerical value representing the location of an element in an array.
+
+**Q15. What is the first array index in Java?**
+
+Ans: 0.
+
+**Q16. What is the difference between index and position?**
+
+Ans: Index starts from zero, whereas position conventionally starts from one.
+
+**Q17. What happens when duplicate elements exist?**
+
+Ans: The implemented algorithm returns the index of the first matching element.
+
+**Q18. Can Linear Search work with negative numbers?**
+
+Ans: Yes.
+
+**Q19. Can Linear Search be implemented recursively?**
+
+Ans: Yes.
+
+**Q20. What is the main disadvantage of Linear Search?**
+
+Ans: It may examine every element, making it inefficient for large datasets.
+
+**Q21. What is a string?**
+
+Ans: A sequence of characters.
+
+**Q22. What is a substring?**
+
+Ans: A contiguous sequence of characters within another string.
+
+**Q23. What is substring searching?**
+
+Ans: Finding the occurrence and starting index of a pattern within a larger string.
+
+**Q24. What is pattern matching?**
+
+Ans: The process of finding occurrences of a specified pattern within data.
+
+**Q25. What is naive substring searching?**
+
+Ans: An algorithm that compares the pattern at every possible starting position in the main string.
+
+**Q26. What is the worst-case time complexity of naive substring searching?**
+
+Ans: O((n-m+1)*m), commonly expressed as O(n*m).
+
+**Q27. What do n and m represent in substring searching?**
+
+Ans: n represents the main string length and m represents the pattern length.
+
+**Q28. What is the auxiliary space complexity of naive substring searching?**
+
+Ans: O(1).
+
+**Q29. Which Java method returns a string's length?**
+
+Ans: length().
+
+**Q30. Which Java method accesses a character at a specified index?**
+
+Ans: charAt().
+
+**Q31. Is the implemented substring search case-sensitive?**
+
+Ans: Yes.
+
+**Q32. What is the difference between substring and subsequence?**
+
+Ans: A substring contains contiguous characters, whereas a subsequence does not require contiguous characters.
+
+**Q33. What happens when the substring is longer than the main string?**
+
+Ans: The algorithm returns -1 because a match is impossible.
+
+**Q34. What happens when the substring is empty?**
+
+Ans: The implemented program returns index 0.
+
+**Q35. Which Java built-in method can search for a substring?**
+
+Ans: indexOf().
+
+**Q36. Why is indexOf() not used in this experiment?**
+
+Ans: The objective is to implement and understand the searching algorithm manually.
+
+**Q37. What is the purpose of the outer loop in substring searching?**
+
+Ans: To examine every possible starting position in the main string.
+
+**Q38. What is the purpose of the inner loop?**
+
+Ans: To compare individual characters of the pattern with the main string.
+
+**Q39. Why does the outer loop terminate at n-m?**
+
+Ans: Because positions beyond n-m do not contain enough characters to match the complete pattern.
+
+**Q40. What is the purpose of the break statement?**
+
+Ans: To terminate the current loop when a character mismatch is detected.
+
+**Q41. What is Scanner in Java?**
+
+Ans: A class used to read input from sources such as the keyboard.
+
+**Q42. What is the purpose of nextInt()?**
+
+Ans: To read an integer value.
+
+**Q43. What is the purpose of nextLine()?**
+
+Ans: To read an entire line of text.
+
+**Q44. What is the difference between next() and nextLine()?**
+
+Ans: next() reads a token, while nextLine() reads the remaining contents of the current line.
+
+**Q45. What is the purpose of sc.close()?**
+
+Ans: To close the Scanner and release its associated resources.
+
+**Q46. What is time complexity?**
+
+Ans: A measure of how an algorithm's running time grows with input size.
+
+**Q47. What is space complexity?**
+
+Ans: A measure of how an algorithm's memory requirements grow with input size.
+
+**Q48. What is auxiliary space?**
+
+Ans: Extra memory used by an algorithm apart from the input storage.
+
+**Q49. What is Big-O notation?**
+
+Ans: A mathematical notation describing an asymptotic upper bound on growth.
+
+**Q50. Which searching algorithm is generally faster for sorted arrays?**
+
+Ans: Binary Search.
+
+**Q51. What is the difference between Linear Search and Binary Search?**
+
+Ans: Linear Search examines elements sequentially, whereas Binary Search repeatedly divides a sorted search range into halves.
+
+**Q52. Can Linear Search be applied to linked lists?**
+
+Ans: Yes.
+
+**Q53. What is the KMP algorithm?**
+
+Ans: Knuth-Morris-Pratt is an efficient string matching algorithm that avoids unnecessary repeated comparisons.
+
+**Q54. What is the time complexity of KMP?**
+
+Ans: O(n+m).
+
+**Q55. What is the Rabin-Karp algorithm?**
+
+Ans: A string matching algorithm that uses hashing to identify possible pattern matches.
+
+**Q56. What are the applications of Linear Search?**
+
+Ans: Searching small datasets, unsorted arrays and sequential collections.
+
+**Q57. What are the applications of substring searching?**
+
+Ans: Text editors, keyword searching, document processing and pattern matching.
+
+**Q58. Can a Linear Search algorithm find all matching elements?**
+
+Ans: Yes, if it continues searching after finding a match and records every matching index.
+
+**Q59. Is Linear Search suitable for large unsorted datasets?**
+
+Ans: It works correctly but may be inefficient for repeated searches on large datasets.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Linear Search for integer arrays and naive Substring Search for strings using Java.
