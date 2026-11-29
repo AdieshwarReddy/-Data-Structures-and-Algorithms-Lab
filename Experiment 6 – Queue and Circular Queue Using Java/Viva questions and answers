@@ -1,0 +1,241 @@
+## Experiment 6: Queue and Circular Queue
+
+**Q1. What is a queue?**
+
+Ans: A queue is a linear data structure that follows the First In First Out principle.
+
+**Q2. What is the full form of FIFO?**
+
+Ans: First In First Out.
+
+**Q3. Give a real-life example of a queue.**
+
+Ans: People waiting in a ticket booking line, where the first person to arrive is served first.
+
+**Q4. What are the basic operations of a queue?**
+
+Ans: Enqueue, dequeue, peek, display, isEmpty and isFull.
+
+**Q5. What is enqueue?**
+
+Ans: The operation of inserting an element at the rear of the queue.
+
+**Q6. What is dequeue?**
+
+Ans: The operation of removing an element from the front of the queue.
+
+**Q7. What is the peek operation?**
+
+Ans: Retrieving the front element without removing it.
+
+**Q8. What is the front variable?**
+
+Ans: It stores the index of the first active element in the queue.
+
+**Q9. What is the rear variable?**
+
+Ans: It stores the index of the last active element in the queue.
+
+**Q10. What are the initial values of front and rear?**
+
+Ans: Both are initialized to -1 in this implementation.
+
+**Q11. What is queue overflow?**
+
+Ans: A condition in which insertion is attempted when no available insertion position exists.
+
+**Q12. What is queue underflow?**
+
+Ans: A condition in which deletion is attempted on an empty queue.
+
+**Q13. How do you check whether a linear queue is empty?**
+
+Ans: By checking whether front equals -1.
+
+**Q14. How do you check whether a linear queue cannot accept another element?**
+
+Ans: By checking whether rear equals capacity - 1.
+
+**Q15. What is the time complexity of enqueue?**
+
+Ans: O(1) for the implemented array-based queue.
+
+**Q16. What is the time complexity of dequeue?**
+
+Ans: O(1).
+
+**Q17. What is the time complexity of peek?**
+
+Ans: O(1).
+
+**Q18. What is the time complexity of displaying a queue?**
+
+Ans: O(n), where n is the number of active elements.
+
+**Q19. What is the storage complexity of an array-based queue?**
+
+Ans: O(capacity).
+
+**Q20. How is the size of a non-empty linear queue calculated?**
+
+Ans: rear - front + 1.
+
+**Q21. What is the difference between a stack and a queue?**
+
+Ans: A stack follows LIFO, whereas a queue follows FIFO.
+
+**Q22. What happens when the last element of a queue is removed?**
+
+Ans: Both front and rear are reset to -1.
+
+**Q23. Can a queue be implemented using a linked list?**
+
+Ans: Yes, using front and rear node references.
+
+**Q24. What are the different types of queues?**
+
+Ans: Linear Queue, Circular Queue, Priority Queue and Double-Ended Queue.
+
+**Q25. What is a Priority Queue?**
+
+Ans: A queue-like data structure in which elements are removed according to their priority.
+
+**Q26. What is a Double-Ended Queue?**
+
+Ans: A data structure that supports insertion and deletion at both ends.
+
+**Q27. What is another name for a Double-Ended Queue?**
+
+Ans: Deque.
+
+**Q28. What is the main limitation of a simple linear queue?**
+
+Ans: It cannot immediately reuse positions made available by previous dequeue operations.
+
+**Q29. What is false overflow?**
+
+Ans: A condition in which a linear queue rejects insertion because rear has reached the last index, even though earlier array positions are available.
+
+**Q30. How can false overflow be avoided?**
+
+Ans: By using a Circular Queue or another queue implementation that reuses available storage.
+
+**Q31. What is a Circular Queue?**
+
+Ans: A queue in which the last array position is logically connected to the first position.
+
+**Q32. What is another name for a Circular Queue?**
+
+Ans: Ring Buffer.
+
+**Q33. Does a Circular Queue follow FIFO?**
+
+Ans: Yes.
+
+**Q34. Why is a Circular Queue used?**
+
+Ans: To efficiently reuse available array positions and avoid false overflow.
+
+**Q35. Which operator is used to implement circular index movement?**
+
+Ans: The modulo operator (%).
+
+**Q36. What is the full condition of the implemented Circular Queue?**
+
+Ans: (rear + 1) % capacity == front.
+
+**Q37. What is the empty condition of the implemented Circular Queue?**
+
+Ans: front == -1.
+
+**Q38. How is rear updated during circular enqueue?**
+
+Ans: rear = (rear + 1) % capacity, except during the first insertion.
+
+**Q39. How is front updated during circular dequeue?**
+
+Ans: front = (front + 1) % capacity, except when removing the last element.
+
+**Q40. What is wrap-around?**
+
+Ans: Moving an array index from its last position back to its first position.
+
+**Q41. If capacity is 5 and rear is 4, what is the next circular rear index?**
+
+Ans: (4 + 1) % 5 = 0.
+
+**Q42. Can the rear index be smaller than the front index in a Circular Queue?**
+
+Ans: Yes, after rear wraps around to the beginning of the array.
+
+**Q43. Does a smaller rear index indicate an empty Circular Queue?**
+
+Ans: No. The empty condition in this implementation is front == -1.
+
+**Q44. How is the size of a non-empty Circular Queue calculated?**
+
+Ans: (rear - front + capacity) % capacity + 1.
+
+**Q45. What is the time complexity of Circular Queue enqueue?**
+
+Ans: O(1).
+
+**Q46. What is the time complexity of Circular Queue dequeue?**
+
+Ans: O(1).
+
+**Q47. What is the time complexity of Circular Queue display?**
+
+Ans: O(n).
+
+**Q48. How are Circular Queue elements displayed?**
+
+Ans: Starting from front and moving using modulo arithmetic until rear is reached.
+
+**Q49. What is the main advantage of a Circular Queue over a linear queue?**
+
+Ans: Efficient reuse of available array positions.
+
+**Q50. Does the implemented Circular Queue require shifting elements?**
+
+Ans: No.
+
+**Q51. Can the implemented Circular Queue use all array positions?**
+
+Ans: Yes. The separate empty-state representation using -1 allows all positions to be used.
+
+**Q52. What happens when a Circular Queue contains exactly one element?**
+
+Ans: Front and rear refer to the same index.
+
+**Q53. What happens when that single element is removed?**
+
+Ans: Both front and rear are reset to -1.
+
+**Q54. Can a Circular Queue have a capacity of one?**
+
+Ans: Yes, provided its full and empty conditions are implemented correctly.
+
+**Q55. Which CPU scheduling algorithm commonly uses circular queue behavior?**
+
+Ans: Round Robin scheduling.
+
+**Q56. Which graph traversal algorithm uses a queue?**
+
+Ans: Breadth First Search (BFS).
+
+**Q57. What are the applications of a linear queue?**
+
+Ans: Printer scheduling, task scheduling, customer service systems, BFS and message processing.
+
+**Q58. What are the applications of a Circular Queue?**
+
+Ans: Round Robin scheduling, streaming buffers, network communication, embedded systems and continuous data processing.
+
+**Q59. Which Java interface represents a queue?**
+
+Ans: The Queue interface in the java.util package.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Linear Queue and Circular Queue using Java arrays and understand FIFO ordering, queue operations, overflow, underflow and circular memory utilization.
