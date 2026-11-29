@@ -197,3 +197,57 @@ public class LinkedListStack {
         sc.close();
     }
 }
+
+
+Sample output
+--- LINKED LIST STACK MENU ---
+1. Push
+2. Pop
+3. Peek
+4. Display
+5. Size
+6. Exit
+
+Enter your choice: 1
+Enter value: 10
+10 pushed into the stack.
+
+Enter your choice: 1
+Enter value: 20
+20 pushed into the stack.
+
+Enter your choice: 1
+Enter value: 30
+30 pushed into the stack.
+
+Enter your choice: 4
+Stack elements (Top to Bottom):
+30
+20
+10
+
+Enter your choice: 3
+Top element: 30
+
+Enter your choice: 2
+30 popped from the stack.
+
+Enter your choice: 4
+Stack elements (Top to Bottom):
+20
+10
+
+Enter your choice: 5
+Stack size: 2
+
+Enter your choice: 2
+20 popped from the stack.
+
+Enter your choice: 2
+10 popped from the stack.
+
+Enter your choice: 2
+Stack Underflow!
+
+Enter your choice: 6
+Exiting program.
