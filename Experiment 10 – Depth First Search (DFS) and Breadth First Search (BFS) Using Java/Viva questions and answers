@@ -1,0 +1,241 @@
+## Experiment 10: Depth First Search and Breadth First Search
+
+**Q1. What is a graph?**
+
+Ans: A non-linear data structure consisting of vertices and edges.
+
+**Q2. How is a graph mathematically represented?**
+
+Ans: G = (V, E), where V represents vertices and E represents edges.
+
+**Q3. What is a vertex?**
+
+Ans: An individual node in a graph.
+
+**Q4. What is an edge?**
+
+Ans: A connection between two vertices.
+
+**Q5. What is a directed graph?**
+
+Ans: A graph in which edges have a specified direction.
+
+**Q6. What is an undirected graph?**
+
+Ans: A graph in which edges connect vertices without a specified direction.
+
+**Q7. What is a weighted graph?**
+
+Ans: A graph in which edges have associated weights or costs.
+
+**Q8. What is an unweighted graph?**
+
+Ans: A graph in which edges do not have explicit weights.
+
+**Q9. What is the degree of a vertex?**
+
+Ans: The number of incident edges in an undirected graph, counting a self-loop twice.
+
+**Q10. What is a path?**
+
+Ans: A sequence of vertices connected by edges without repeated vertices under the simple-path convention.
+
+**Q11. What is a cycle?**
+
+Ans: A closed path with no repeated vertices except its starting and ending vertex.
+
+**Q12. What is a connected graph?**
+
+Ans: An undirected graph in which a path exists between every pair of vertices.
+
+**Q13. What is a disconnected graph?**
+
+Ans: A graph containing multiple connected components.
+
+**Q14. What is a self-loop?**
+
+Ans: An edge connecting a vertex to itself.
+
+**Q15. What is graph traversal?**
+
+Ans: The systematic process of visiting vertices in a graph.
+
+**Q16. What are the two fundamental graph traversal algorithms?**
+
+Ans: Depth First Search and Breadth First Search.
+
+**Q17. What is an adjacency matrix?**
+
+Ans: A two-dimensional matrix representing connections between graph vertices.
+
+**Q18. What is the space complexity of an adjacency matrix?**
+
+Ans: O(V^2).
+
+**Q19. What is an adjacency list?**
+
+Ans: A representation that stores the neighboring vertices of each vertex.
+
+**Q20. What is the space complexity of an adjacency list?**
+
+Ans: O(V + E).
+
+**Q21. Which representation is generally preferable for sparse graphs?**
+
+Ans: Adjacency list.
+
+**Q22. What is a sparse graph?**
+
+Ans: A graph containing relatively few edges compared with the maximum possible number of edges.
+
+**Q23. What is a dense graph?**
+
+Ans: A graph containing a relatively large number of possible edges.
+
+**Q24. What is the full form of DFS?**
+
+Ans: Depth First Search.
+
+**Q25. What is DFS?**
+
+Ans: A graph traversal algorithm that explores a branch deeply before backtracking.
+
+**Q26. Which data structure is used in DFS?**
+
+Ans: Stack or recursion.
+
+**Q27. What principle does a stack follow?**
+
+Ans: Last In First Out (LIFO).
+
+**Q28. What is backtracking in DFS?**
+
+Ans: Returning to an earlier vertex when the current path has no unvisited neighboring vertices.
+
+**Q29. Why is recursion used in DFS?**
+
+Ans: Recursion uses the function call stack to explore vertices and automatically backtrack.
+
+**Q30. Can DFS be implemented without recursion?**
+
+Ans: Yes, using an explicit stack.
+
+**Q31. What is the time complexity of DFS using an adjacency list?**
+
+Ans: O(V + E) in the worst case.
+
+**Q32. What is the auxiliary space complexity of DFS?**
+
+Ans: O(V), including the visited array and recursion stack.
+
+**Q33. Does DFS guarantee the shortest path?**
+
+Ans: No.
+
+**Q34. What are the applications of DFS?**
+
+Ans: Cycle detection, maze solving, topological sorting, connected component detection and backtracking.
+
+**Q35. What is the full form of BFS?**
+
+Ans: Breadth First Search.
+
+**Q36. What is BFS?**
+
+Ans: A graph traversal algorithm that visits vertices in increasing order of their distance from the starting vertex.
+
+**Q37. Which data structure is used in BFS?**
+
+Ans: Queue.
+
+**Q38. What principle does a queue follow?**
+
+Ans: First In First Out (FIFO).
+
+**Q39. What is the time complexity of BFS using an adjacency list?**
+
+Ans: O(V + E) in the worst case.
+
+**Q40. What is the auxiliary space complexity of BFS?**
+
+Ans: O(V).
+
+**Q41. Can BFS find the shortest path?**
+
+Ans: Yes, BFS finds shortest paths in unweighted graphs or graphs with equal positive edge weights.
+
+**Q42. Why is BFS suitable for unweighted shortest paths?**
+
+Ans: It explores vertices in increasing order of their minimum number of edges from the source.
+
+**Q43. What are the applications of BFS?**
+
+Ans: Unweighted shortest paths, network broadcasting, web crawling, social networks and level-order traversal.
+
+**Q44. What is the purpose of the visited array?**
+
+Ans: To prevent vertices from being processed repeatedly.
+
+**Q45. What happens if the visited array is not used in a cyclic graph?**
+
+Ans: The traversal may repeatedly visit the same vertices and fail to terminate.
+
+**Q46. When should a vertex be marked as visited in BFS?**
+
+Ans: When it is inserted into the queue.
+
+**Q47. Why should a vertex be marked before enqueueing in BFS?**
+
+Ans: To prevent the same vertex from being inserted into the queue multiple times.
+
+**Q48. When is a vertex marked as visited in recursive DFS?**
+
+Ans: Immediately upon entering the recursive function for that vertex.
+
+**Q49. What is the main difference between DFS and BFS?**
+
+Ans: DFS explores depth-wise using a stack, while BFS explores level-wise using a queue.
+
+**Q50. Can DFS and BFS traverse directed graphs?**
+
+Ans: Yes, provided the graph representation preserves edge directions.
+
+**Q51. Can DFS and BFS handle cyclic graphs?**
+
+Ans: Yes, using an appropriate visited mechanism.
+
+**Q52. Can traversal from one vertex visit every vertex in a disconnected graph?**
+
+Ans: No. It visits only vertices reachable from the starting vertex.
+
+**Q53. How can all vertices in a disconnected graph be traversed?**
+
+Ans: Iterate through all vertices and start a traversal from each unvisited vertex.
+
+**Q54. Is the DFS traversal order always unique?**
+
+Ans: No. It depends on the starting vertex and the order of neighboring vertices.
+
+**Q55. Is the BFS traversal order always unique?**
+
+Ans: No. Vertices at the same distance may be visited in different orders.
+
+**Q56. What is the time complexity of DFS and BFS using an adjacency matrix?**
+
+Ans: O(V^2) in the worst case.
+
+**Q57. What is topological sorting?**
+
+Ans: A linear ordering of vertices in a directed acyclic graph such that every directed edge goes from an earlier vertex to a later vertex.
+
+**Q58. Which graph traversal algorithm is used in level-order tree traversal?**
+
+Ans: Breadth First Search.
+
+**Q59. What is the difference between Dijkstra's algorithm and BFS?**
+
+Ans: BFS finds shortest paths in unweighted graphs, while Dijkstra's algorithm finds shortest paths in graphs with non-negative edge weights.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement DFS and BFS using Java and understand graph representation, recursion, queues, visited arrays and graph traversal techniques.
