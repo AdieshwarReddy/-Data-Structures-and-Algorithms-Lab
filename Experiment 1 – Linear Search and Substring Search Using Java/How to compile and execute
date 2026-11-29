@@ -1,0 +1,12 @@
+Open the terminal inside your repository.
+cd 01_Linear_Search
+
+
+Program 1(A):
+javac LinearSearch.java
+java LinearSearch
+
+
+Program 1(B):
+javac SubstringSearch.java
+java SubstringSearch
