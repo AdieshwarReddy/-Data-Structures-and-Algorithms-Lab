@@ -1,0 +1,281 @@
+This program accepts a general binary tree using level-order input. Enter null for a missing child.
+
+// Experiment 9(B)
+// Check Whether a Binary Tree Is Balanced
+
+import java.util.Scanner;
+import java.util.Queue;
+import java.util.ArrayDeque;
+
+public class BalancedTree {
+
+    // Node structure
+    private static class Node {
+
+        int data;
+        Node left;
+        Node right;
+
+        Node(int data) {
+
+            this.data = data;
+            this.left = null;
+            this.right = null;
+        }
+    }
+
+    // Construct a binary tree from level-order input
+    private static Node buildTree(String[] values) {
+
+        if (values.length == 0
+            || values[0].equalsIgnoreCase("null")) {
+
+            return null;
+        }
+
+        Node root = new Node(
+            Integer.parseInt(values[0])
+        );
+
+        Queue<Node> queue = new ArrayDeque<>();
+
+        queue.offer(root);
+
+        int i = 1;
+
+        while (!queue.isEmpty()
+            && i < values.length) {
+
+            Node current = queue.poll();
+
+            // Create left child
+            if (!values[i].equalsIgnoreCase("null")) {
+
+                current.left = new Node(
+                    Integer.parseInt(values[i])
+                );
+
+                queue.offer(current.left);
+            }
+
+            i++;
+
+            // Create right child
+            if (i < values.length) {
+
+                if (!values[i].equalsIgnoreCase("null")) {
+
+                    current.right = new Node(
+                        Integer.parseInt(values[i])
+                    );
+
+                    queue.offer(current.right);
+                }
+
+                i++;
+            }
+        }
+
+        return root;
+    }
+
+    // Calculate height and check balance
+    private static int checkHeight(Node node) {
+
+        if (node == null) {
+
+            return 0;
+        }
+
+        // Check left subtree
+        int leftHeight = checkHeight(node.left);
+
+        if (leftHeight == -1) {
+
+            return -1;
+        }
+
+        // Check right subtree
+        int rightHeight = checkHeight(node.right);
+
+        if (rightHeight == -1) {
+
+            return -1;
+        }
+
+        // Check height difference
+        if (Math.abs(leftHeight - rightHeight) > 1) {
+
+            return -1;
+        }
+
+        return 1 + Math.max(
+            leftHeight, rightHeight
+        );
+    }
+
+    // Check whether tree is balanced
+    public static boolean isBalanced(Node root) {
+
+        return checkHeight(root) != -1;
+    }
+
+    // Calculate actual height of tree
+    private static int height(Node node) {
+
+        if (node == null) {
+
+            return 0;
+        }
+
+        return 1 + Math.max(
+            height(node.left),
+            height(node.right)
+        );
+    }
+
+    // Inorder traversal
+    private static void inorder(Node node) {
+
+        if (node != null) {
+
+            inorder(node.left);
+
+            System.out.print(node.data + " ");
+
+            inorder(node.right);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println(
+            "Enter tree nodes in level-order:"
+        );
+
+        System.out.println(
+            "Use null for missing children."
+        );
+
+        System.out.println(
+            "Example: 50 30 70 20 40 60 80"
+        );
+
+        System.out.print("Enter nodes: ");
+
+        String input = sc.nextLine().trim();
+
+        Node root;
+
+        try {
+
+            if (input.isEmpty()) {
+
+                root = null;
+
+            } else {
+
+                String[] values = input.split("\\s+");
+
+                root = buildTree(values);
+            }
+
+        } catch (NumberFormatException e) {
+
+            System.out.println("Invalid tree input.");
+
+            sc.close();
+
+            return;
+        }
+
+        System.out.print("Inorder Traversal: ");
+
+        inorder(root);
+
+        System.out.println();
+
+        int leftHeight =
+            root == null ? 0 : height(root.left);
+
+        int rightHeight =
+            root == null ? 0 : height(root.right);
+
+        System.out.println(
+            "Height of tree: " + height(root)
+        );
+
+        System.out.println(
+            "Left subtree height: " + leftHeight
+        );
+
+        System.out.println(
+            "Right subtree height: " + rightHeight
+        );
+
+        System.out.println(
+            "Root balance factor: "
+            + (leftHeight - rightHeight)
+        );
+
+        if (isBalanced(root)) {
+
+            System.out.println(
+                "The Binary Tree is Balanced."
+            );
+
+        } else {
+
+            System.out.println(
+                "The Binary Tree is Not Balanced."
+            );
+        }
+
+        sc.close();
+    }
+}
+
+
+
+
+Sample output 1 – Balanced tree
+Enter tree nodes in level-order:
+Use null for missing children.
+Example: 50 30 70 20 40 60 80
+
+Enter nodes: 50 30 70 20 40 60 80
+
+Inorder Traversal: 20 30 40 50 60 70 80
+Height of tree: 3
+Left subtree height: 2
+Right subtree height: 2
+Root balance factor: 0
+The Binary Tree is Balanced.
+
+
+Sample output 2 – Unbalanced tree
+Enter tree nodes in level-order:
+Use null for missing children.
+Example: 50 30 70 20 40 60 80
+
+Enter nodes: 10 null 20 null 30 null 40
+
+Inorder Traversal: 10 20 30 40
+Height of tree: 4
+Left subtree height: 0
+Right subtree height: 3
+Root balance factor: -3
+The Binary Tree is Not Balanced.
+
+
+Sample output 3 – Empty tree
+Enter nodes: null
+
+Inorder Traversal:
+Height of tree: 0
+Left subtree height: 0
+Right subtree height: 0
+Root balance factor: 0
+The Binary Tree is Balanced.
