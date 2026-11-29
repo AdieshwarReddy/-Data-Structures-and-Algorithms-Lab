@@ -75,3 +75,15 @@ public class BubbleSort {
         sc.close();
     }
 }
+
+
+Sample output
+Enter number of elements: 5
+Enter array elements:
+64 34 25 12 22
+Original Array: [64, 34, 25, 12, 22]
+Pass 1: [34, 25, 12, 22, 64]
+Pass 2: [25, 12, 22, 34, 64]
+Pass 3: [12, 22, 25, 34, 64]
+Pass 4: [12, 22, 25, 34, 64]
+Sorted Array: [12, 22, 25, 34, 64]
