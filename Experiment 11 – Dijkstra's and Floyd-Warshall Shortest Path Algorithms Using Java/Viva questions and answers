@@ -1,0 +1,241 @@
+## Experiment 11: Dijkstra and Floyd-Warshall Algorithms
+
+**Q1. What is a weighted graph?**
+
+Ans: A graph in which each edge has an associated numerical weight or cost.
+
+**Q2. What is a shortest path?**
+
+Ans: A path having the minimum total edge weight between two vertices.
+
+**Q3. What is a single-source shortest path problem?**
+
+Ans: Finding the shortest paths from one source vertex to all other reachable vertices.
+
+**Q4. What is an all-pairs shortest path problem?**
+
+Ans: Finding the shortest paths between every pair of vertices in a graph.
+
+**Q5. What is Dijkstra's algorithm?**
+
+Ans: A greedy algorithm used to find single-source shortest paths in graphs with non-negative edge weights.
+
+**Q6. Who developed Dijkstra's algorithm?**
+
+Ans: Edsger W. Dijkstra.
+
+**Q7. Which algorithmic technique is used by Dijkstra?**
+
+Ans: Greedy technique.
+
+**Q8. What is a greedy algorithm?**
+
+Ans: An algorithm that makes a locally optimal choice at each step.
+
+**Q9. What is the initial distance of the source vertex?**
+
+Ans: Zero.
+
+**Q10. What is the initial distance of all other vertices?**
+
+Ans: Infinity.
+
+**Q11. Which vertex is selected at each iteration of Dijkstra?**
+
+Ans: The unvisited vertex having the smallest tentative distance.
+
+**Q12. What is edge relaxation?**
+
+Ans: Updating the shortest known distance to a vertex when a shorter path is discovered.
+
+**Q13. What is the relaxation formula?**
+
+Ans: distance[v] = min(distance[v], distance[u] + weight(u,v)).
+
+**Q14. Why is a visited array used in Dijkstra?**
+
+Ans: To identify vertices whose shortest distances have been finalized.
+
+**Q15. Does Dijkstra support negative edge weights?**
+
+Ans: No.
+
+**Q16. Why does Dijkstra fail with negative edge weights?**
+
+Ans: A negative edge can produce a shorter path to a vertex whose distance was already finalized.
+
+**Q17. Does Dijkstra support zero-weight edges?**
+
+Ans: Yes.
+
+**Q18. Can Dijkstra work with directed graphs?**
+
+Ans: Yes, provided all edge weights are non-negative.
+
+**Q19. Can Dijkstra work with undirected graphs?**
+
+Ans: Yes.
+
+**Q20. What is the time complexity of Dijkstra using an adjacency matrix?**
+
+Ans: O(V^2).
+
+**Q21. What is the graph storage complexity of the adjacency matrix implementation?**
+
+Ans: O(V^2).
+
+**Q22. What is the auxiliary space complexity of Dijkstra in this implementation?**
+
+Ans: O(V), excluding graph storage.
+
+**Q23. How can Dijkstra's algorithm be optimized?**
+
+Ans: By using an adjacency list and a priority queue.
+
+**Q24. What is the time complexity of Dijkstra using an adjacency list and a binary heap?**
+
+Ans: Commonly O((V + E) log V), using a standard binary-heap implementation.
+
+**Q25. What is a priority queue?**
+
+Ans: A data structure that retrieves elements according to their assigned priorities.
+
+**Q26. What is the purpose of the parent array?**
+
+Ans: To store predecessor vertices for reconstructing shortest paths.
+
+**Q27. What happens when a vertex is unreachable?**
+
+Ans: Its distance remains infinity.
+
+**Q28. What are the applications of Dijkstra?**
+
+Ans: GPS navigation, network routing, transportation optimization and pathfinding.
+
+**Q29. Which routing protocol commonly uses Dijkstra's algorithm?**
+
+Ans: OSPF, or Open Shortest Path First.
+
+**Q30. What is the difference between BFS and Dijkstra?**
+
+Ans: BFS finds shortest paths in unweighted graphs, while Dijkstra handles non-negative weighted graphs.
+
+**Q31. What is the Floyd-Warshall algorithm?**
+
+Ans: A dynamic programming algorithm used to calculate shortest paths between all pairs of vertices.
+
+**Q32. Which algorithmic technique is used in Floyd-Warshall?**
+
+Ans: Dynamic programming.
+
+**Q33. What is dynamic programming?**
+
+Ans: A technique that solves problems by combining solutions to smaller subproblems.
+
+**Q34. What is the Floyd-Warshall recurrence relation?**
+
+Ans: D[i][j] = min(D[i][j], D[i][k] + D[k][j]).
+
+**Q35. What does i represent in Floyd-Warshall?**
+
+Ans: The source vertex.
+
+**Q36. What does j represent in Floyd-Warshall?**
+
+Ans: The destination vertex.
+
+**Q37. What does k represent in Floyd-Warshall?**
+
+Ans: The intermediate vertex.
+
+**Q38. How many nested loops are used in Floyd-Warshall?**
+
+Ans: Three nested loops.
+
+**Q39. Why is k used as the outermost loop?**
+
+Ans: To ensure that each iteration correctly considers an additional allowed intermediate vertex.
+
+**Q40. What is the time complexity of Floyd-Warshall?**
+
+Ans: O(V^3).
+
+**Q41. What is the space complexity of Floyd-Warshall?**
+
+Ans: O(V^2) for the distance matrix.
+
+**Q42. What is the initial distance from a vertex to itself?**
+
+Ans: Zero, unless a negative self-loop provides a smaller direct cost.
+
+**Q43. How are disconnected vertices represented?**
+
+Ans: Using infinity when no path exists.
+
+**Q44. Does Floyd-Warshall support negative edge weights?**
+
+Ans: Yes.
+
+**Q45. What is a negative-weight cycle?**
+
+Ans: A cycle whose total edge weight is negative.
+
+**Q46. How does Floyd-Warshall detect negative cycles?**
+
+Ans: By checking whether any diagonal distance matrix entry becomes negative.
+
+**Q47. What does D[i][i] < 0 indicate?**
+
+Ans: The presence of a negative-weight cycle reachable from vertex i and returning to it.
+
+**Q48. Why are finite shortest paths undefined for pairs affected by negative cycles?**
+
+Ans: Repeated traversal of a negative cycle can reduce the path cost indefinitely.
+
+**Q49. Can Floyd-Warshall work with directed graphs?**
+
+Ans: Yes.
+
+**Q50. Can Floyd-Warshall work with undirected graphs?**
+
+Ans: Yes. Each undirected edge can be represented in both directions.
+
+**Q51. Why is infinity checked before adding two distances?**
+
+Ans: To avoid treating nonexistent paths as valid paths and to prevent arithmetic errors.
+
+**Q52. What are the applications of Floyd-Warshall?**
+
+Ans: All-pairs routing, transportation planning, network distance matrices and graph optimization.
+
+**Q53. What is the main difference between Dijkstra and Floyd-Warshall?**
+
+Ans: Dijkstra solves single-source shortest path problems, whereas Floyd-Warshall solves all-pairs shortest path problems.
+
+**Q54. Which algorithm is preferable for a single source in a large sparse graph with non-negative weights?**
+
+Ans: Dijkstra using an adjacency list and a priority queue.
+
+**Q55. Which algorithm can calculate all-pairs shortest paths with negative edges?**
+
+Ans: Floyd-Warshall, provided finite shortest paths exist for the required pairs.
+
+**Q56. What is the Bellman-Ford algorithm?**
+
+Ans: A single-source shortest path algorithm that supports negative edge weights and detects reachable negative cycles.
+
+**Q57. What is the time complexity of Bellman-Ford?**
+
+Ans: O(VE).
+
+**Q58. What happens when duplicate edges exist between two vertices?**
+
+Ans: This implementation retains the edge having the minimum weight.
+
+**Q59. What is the difference between a minimum spanning tree and a shortest path tree?**
+
+Ans: A minimum spanning tree minimizes the total weight of the connecting tree, whereas a shortest path tree minimizes distances from a selected source.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Dijkstra's and Floyd-Warshall algorithms and understand single-source shortest paths, all-pairs shortest paths, greedy techniques, dynamic programming and edge relaxation.
