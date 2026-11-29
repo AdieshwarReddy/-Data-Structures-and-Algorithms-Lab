@@ -1,0 +1,241 @@
+## Experiment 9: Binary Search Tree and Balanced Binary Tree
+
+**Q1. What is a tree?**
+
+Ans: A non-linear hierarchical data structure consisting of nodes connected through edges.
+
+**Q2. What is a root node?**
+
+Ans: The topmost node of a tree, which has no parent.
+
+**Q3. What is a leaf node?**
+
+Ans: A node that has no children.
+
+**Q4. What is an internal node?**
+
+Ans: A node that has at least one child.
+
+**Q5. What is an edge?**
+
+Ans: A connection between two nodes.
+
+**Q6. How many edges are present in a non-empty tree containing n nodes?**
+
+Ans: n - 1 edges.
+
+**Q7. What is a subtree?**
+
+Ans: A tree consisting of a node and all its descendants.
+
+**Q8. What is a Binary Tree?**
+
+Ans: A tree in which each node has at most two children.
+
+**Q9. What is a Binary Search Tree?**
+
+Ans: A Binary Tree in which values in the left subtree are smaller and values in the right subtree are greater than the current node's value, under a distinct-key convention.
+
+**Q10. What is the difference between a Binary Tree and a Binary Search Tree?**
+
+Ans: A Binary Search Tree maintains an ordering property, while a general Binary Tree does not necessarily maintain any ordering.
+
+**Q11. What are the components of a BST node?**
+
+Ans: Data, left child reference and right child reference.
+
+**Q12. What is the initial value of the root reference?**
+
+Ans: null.
+
+**Q13. How is a smaller value inserted into a BST?**
+
+Ans: It is recursively inserted into the left subtree.
+
+**Q14. How is a larger value inserted into a BST?**
+
+Ans: It is recursively inserted into the right subtree.
+
+**Q15. Can a BST contain duplicate values?**
+
+Ans: Yes, if a consistent duplicate-handling policy is defined. This implementation ignores duplicates.
+
+**Q16. What is the time complexity of BST insertion?**
+
+Ans: O(h), where h is the height of the tree.
+
+**Q17. What is the time complexity of insertion in a balanced BST?**
+
+Ans: O(log n).
+
+**Q18. What is the worst-case time complexity of BST insertion?**
+
+Ans: O(n).
+
+**Q19. How is searching performed in a BST?**
+
+Ans: Compare the key with the current node and search the appropriate left or right subtree until the key is found or a null reference is reached.
+
+**Q20. What is the worst-case time complexity of BST searching?**
+
+Ans: O(n).
+
+**Q21. What is tree traversal?**
+
+Ans: The process of visiting every node of a tree.
+
+**Q22. What are the common depth-first tree traversal techniques?**
+
+Ans: Inorder, preorder and postorder traversal.
+
+**Q23. What is the order of inorder traversal?**
+
+Ans: Left subtree, root and right subtree.
+
+**Q24. What is the order of preorder traversal?**
+
+Ans: Root, left subtree and right subtree.
+
+**Q25. What is the order of postorder traversal?**
+
+Ans: Left subtree, right subtree and root.
+
+**Q26. Which traversal produces sorted output in a BST?**
+
+Ans: Inorder traversal.
+
+**Q27. What is the time complexity of tree traversal?**
+
+Ans: O(n).
+
+**Q28. What is level-order traversal?**
+
+Ans: Visiting tree nodes level by level, starting from the root.
+
+**Q29. Which data structure is commonly used for level-order traversal?**
+
+Ans: Queue.
+
+**Q30. Which data structure supports iterative depth-first traversal?**
+
+Ans: Stack.
+
+**Q31. How do you find the minimum value in a BST?**
+
+Ans: Follow the left child references until the leftmost node is reached.
+
+**Q32. How do you find the maximum value in a BST?**
+
+Ans: Follow the right child references until the rightmost node is reached.
+
+**Q33. What is the time complexity of finding the minimum or maximum value?**
+
+Ans: O(h), where h is the tree height.
+
+**Q34. What is the height of a tree?**
+
+Ans: The length of the longest downward path from the root to a leaf, measured using either nodes or edges according to the chosen convention.
+
+**Q35. What is the height of an empty tree in this implementation?**
+
+Ans: Zero.
+
+**Q36. What is the height of a single-node tree in this implementation?**
+
+Ans: One.
+
+**Q37. What is the recursive formula for calculating height?**
+
+Ans: Height = 1 + maximum of left subtree height and right subtree height.
+
+**Q38. What is a balanced Binary Tree?**
+
+Ans: A Binary Tree in which the absolute difference between the left and right subtree heights is at most one at every node.
+
+**Q39. What is a balance factor?**
+
+Ans: The difference between the heights of the left and right subtrees.
+
+**Q40. What are the valid balance factors in a height-balanced tree?**
+
+Ans: -1, 0 and +1.
+
+**Q41. Is an empty Binary Tree balanced?**
+
+Ans: Yes.
+
+**Q42. Is a single-node Binary Tree balanced?**
+
+Ans: Yes.
+
+**Q43. What is a skewed Binary Tree?**
+
+Ans: A tree in which nodes form a chain predominantly or entirely in one direction.
+
+**Q44. What is the maximum possible height of a Binary Tree containing n nodes?**
+
+Ans: n, when height is measured in nodes.
+
+**Q45. What is a perfect Binary Tree?**
+
+Ans: A Binary Tree in which every internal node has two children and all leaves are at the same level.
+
+**Q46. What is a full Binary Tree?**
+
+Ans: A Binary Tree in which every node has either zero or two children.
+
+**Q47. What is a complete Binary Tree?**
+
+Ans: A Binary Tree in which all levels except possibly the last are completely filled, and the last level is filled from left to right.
+
+**Q48. Is every balanced Binary Tree a perfect Binary Tree?**
+
+Ans: No. A balanced tree may have missing nodes while satisfying the height-balance condition.
+
+**Q49. Is every balanced Binary Tree a Binary Search Tree?**
+
+Ans: No. Balance concerns subtree heights, whereas the BST property concerns value ordering.
+
+**Q50. Is checking only the root balance factor sufficient?**
+
+Ans: No. Every node must satisfy the height-balance condition.
+
+**Q51. What is the time complexity of the naive balance-checking algorithm?**
+
+Ans: O(n^2) in the worst case.
+
+**Q52. What is the time complexity of the optimized balance-checking algorithm?**
+
+Ans: O(n).
+
+**Q53. Which traversal is used in the optimized balance-checking algorithm?**
+
+Ans: Postorder traversal.
+
+**Q54. Why is -1 returned by checkHeight()?**
+
+Ans: It indicates that the current subtree is unbalanced.
+
+**Q55. What is the auxiliary space complexity of recursive balance checking?**
+
+Ans: O(h), due to the recursion stack.
+
+**Q56. What is an AVL tree?**
+
+Ans: A self-balancing Binary Search Tree that maintains a height difference of at most one at every node.
+
+**Q57. What is a red-black tree?**
+
+Ans: A self-balancing Binary Search Tree that uses node colors and structural rules to maintain logarithmic height.
+
+**Q58. Does an ordinary BST automatically balance itself?**
+
+Ans: No. Additional balancing mechanisms are required.
+
+**Q59. What are the applications of Binary Search Trees?**
+
+Ans: Ordered dictionaries, symbol tables, range queries, ordered collections and efficient searching.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Binary Search Tree operations and an efficient height-balance checking algorithm using Java.
