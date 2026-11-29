@@ -1,0 +1,13 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 02_Binary_Search
+
+
+Program 2(A):
+javac BinarySearch.java
+java BinarySearch
+
+
+Program 2(B):
+javac SquareRoot.java
+java SquareRoot
