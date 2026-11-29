@@ -1,0 +1,99 @@
+// Experiment 2(B)
+// Square Root Using Binary Search
+
+import java.util.Scanner;
+
+public class SquareRoot {
+
+    // Find the integer square root
+    public static int integerSquareRoot(int n) {
+
+        long low = 0;
+        long high = n;
+        long answer = 0;
+
+        while (low <= high) {
+
+            long mid = low + (high - low) / 2;
+
+            long square = mid * mid;
+
+            if (square == n) {
+                return (int) mid;
+            }
+
+            else if (square < n) {
+
+                answer = mid;
+                low = mid + 1;
+
+            } else {
+
+                high = mid - 1;
+            }
+        }
+
+        return (int) answer;
+    }
+
+    // Find the decimal square root
+    public static double decimalSquareRoot(int n) {
+
+        double low = 0;
+        double high = n;
+
+        for (int i = 0; i < 100; i++) {
+
+            double mid = low + (high - low) / 2;
+
+            double square = mid * mid;
+
+            if (square == n) {
+                return mid;
+            }
+
+            else if (square < n) {
+                low = mid;
+            }
+
+            else {
+                high = mid;
+            }
+        }
+
+        return low + (high - low) / 2;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        if (n < 0) {
+
+            System.out.println(
+                "Square root is not real for negative numbers."
+            );
+
+            sc.close();
+            return;
+        }
+
+        int integerResult = integerSquareRoot(n);
+
+        double decimalResult = decimalSquareRoot(n);
+
+        System.out.println(
+            "Integer Square Root: " + integerResult
+        );
+
+        System.out.printf(
+            "Decimal Square Root: %.6f%n",
+            decimalResult
+        );
+
+        sc.close();
+    }
+}
