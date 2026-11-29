@@ -1,0 +1,464 @@
+// Experiment 7(A)
+// Singly Linked List Implementation Using Java
+
+import java.util.Scanner;
+
+public class SinglyLinkedList {
+
+    // Node structure
+    private static class Node {
+
+        int data;
+        Node next;
+
+        Node(int data) {
+
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    private Node head;
+
+    // Constructor
+    public SinglyLinkedList() {
+
+        head = null;
+    }
+
+    // Insert at beginning
+    public void insertBeginning(int data) {
+
+        Node newNode = new Node(data);
+
+        newNode.next = head;
+
+        head = newNode;
+
+        System.out.println(
+            data + " inserted at beginning."
+        );
+    }
+
+    // Insert at end
+    public void insertEnd(int data) {
+
+        Node newNode = new Node(data);
+
+        if (head == null) {
+
+            head = newNode;
+
+        } else {
+
+            Node temp = head;
+
+            while (temp.next != null) {
+
+                temp = temp.next;
+            }
+
+            temp.next = newNode;
+        }
+
+        System.out.println(
+            data + " inserted at end."
+        );
+    }
+
+    // Insert at specified position
+    public void insertPosition(
+        int data, int position
+    ) {
+
+        if (position < 1) {
+
+            System.out.println("Invalid position.");
+
+            return;
+        }
+
+        if (position == 1) {
+
+            insertBeginning(data);
+
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 1;
+             i < position - 1 && temp != null;
+             i++) {
+
+            temp = temp.next;
+        }
+
+        if (temp == null) {
+
+            System.out.println("Invalid position.");
+
+            return;
+        }
+
+        Node newNode = new Node(data);
+
+        newNode.next = temp.next;
+
+        temp.next = newNode;
+
+        System.out.println(
+            data + " inserted at position "
+            + position + "."
+        );
+    }
+
+    // Delete from beginning
+    public void deleteBeginning() {
+
+        if (head == null) {
+
+            System.out.println("Linked List is empty.");
+
+            return;
+        }
+
+        int value = head.data;
+
+        head = head.next;
+
+        System.out.println(
+            value + " deleted from beginning."
+        );
+    }
+
+    // Delete from end
+    public void deleteEnd() {
+
+        if (head == null) {
+
+            System.out.println("Linked List is empty.");
+
+            return;
+        }
+
+        if (head.next == null) {
+
+            System.out.println(
+                head.data + " deleted from end."
+            );
+
+            head = null;
+
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next.next != null) {
+
+            temp = temp.next;
+        }
+
+        int value = temp.next.data;
+
+        temp.next = null;
+
+        System.out.println(
+            value + " deleted from end."
+        );
+    }
+
+    // Delete first occurrence of a value
+    public void deleteValue(int value) {
+
+        if (head == null) {
+
+            System.out.println("Linked List is empty.");
+
+            return;
+        }
+
+        if (head.data == value) {
+
+            head = head.next;
+
+            System.out.println(value + " deleted.");
+
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null
+            && temp.next.data != value) {
+
+            temp = temp.next;
+        }
+
+        if (temp.next == null) {
+
+            System.out.println("Value not found.");
+
+            return;
+        }
+
+        temp.next = temp.next.next;
+
+        System.out.println(value + " deleted.");
+    }
+
+    // Search for an element
+    public void search(int value) {
+
+        Node temp = head;
+
+        int position = 1;
+
+        while (temp != null) {
+
+            if (temp.data == value) {
+
+                System.out.println(
+                    value + " found at position "
+                    + position + "."
+                );
+
+                return;
+            }
+
+            temp = temp.next;
+
+            position++;
+        }
+
+        System.out.println("Value not found.");
+    }
+
+    // Count number of nodes
+    public int count() {
+
+        int count = 0;
+
+        Node temp = head;
+
+        while (temp != null) {
+
+            count++;
+
+            temp = temp.next;
+        }
+
+        return count;
+    }
+
+    // Traverse and display linked list
+    public void display() {
+
+        if (head == null) {
+
+            System.out.println("Linked List is empty.");
+
+            return;
+        }
+
+        Node temp = head;
+
+        System.out.print("Linked List: ");
+
+        while (temp != null) {
+
+            System.out.print(
+                temp.data + " -> "
+            );
+
+            temp = temp.next;
+        }
+
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        SinglyLinkedList list =
+            new SinglyLinkedList();
+
+        int choice;
+
+        do {
+
+            System.out.println(
+                "\n--- SINGLY LINKED LIST MENU ---"
+            );
+
+            System.out.println("1. Insert at Beginning");
+            System.out.println("2. Insert at End");
+            System.out.println("3. Insert at Position");
+            System.out.println("4. Delete from Beginning");
+            System.out.println("5. Delete from End");
+            System.out.println("6. Delete by Value");
+            System.out.println("7. Search");
+            System.out.println("8. Display");
+            System.out.println("9. Count Nodes");
+            System.out.println("10. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter value: ");
+
+                    list.insertBeginning(sc.nextInt());
+
+                    break;
+
+                case 2:
+
+                    System.out.print("Enter value: ");
+
+                    list.insertEnd(sc.nextInt());
+
+                    break;
+
+                case 3:
+
+                    System.out.print("Enter value: ");
+
+                    int value = sc.nextInt();
+
+                    System.out.print("Enter position: ");
+
+                    int position = sc.nextInt();
+
+                    list.insertPosition(value, position);
+
+                    break;
+
+                case 4:
+
+                    list.deleteBeginning();
+
+                    break;
+
+                case 5:
+
+                    list.deleteEnd();
+
+                    break;
+
+                case 6:
+
+                    System.out.print("Enter value to delete: ");
+
+                    list.deleteValue(sc.nextInt());
+
+                    break;
+
+                case 7:
+
+                    System.out.print("Enter value to search: ");
+
+                    list.search(sc.nextInt());
+
+                    break;
+
+                case 8:
+
+                    list.display();
+
+                    break;
+
+                case 9:
+
+                    System.out.println(
+                        "Number of nodes: " + list.count()
+                    );
+
+                    break;
+
+                case 10:
+
+                    System.out.println("Exiting program.");
+
+                    break;
+
+                default:
+
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 10);
+
+        sc.close();
+    }
+}
+
+
+Sample output
+--- SINGLY LINKED LIST MENU ---
+1. Insert at Beginning
+2. Insert at End
+3. Insert at Position
+4. Delete from Beginning
+5. Delete from End
+6. Delete by Value
+7. Search
+8. Display
+9. Count Nodes
+10. Exit
+
+Enter your choice: 2
+Enter value: 10
+10 inserted at end.
+
+Enter your choice: 2
+Enter value: 20
+20 inserted at end.
+
+Enter your choice: 2
+Enter value: 30
+30 inserted at end.
+
+Enter your choice: 8
+Linked List: 10 -> 20 -> 30 -> null
+
+Enter your choice: 1
+Enter value: 5
+5 inserted at beginning.
+
+Enter your choice: 3
+Enter value: 15
+Enter position: 3
+15 inserted at position 3.
+
+Enter your choice: 8
+Linked List: 5 -> 10 -> 15 -> 20 -> 30 -> null
+
+Enter your choice: 7
+Enter value to search: 20
+20 found at position 4.
+
+Enter your choice: 6
+Enter value to delete: 15
+15 deleted.
+
+Enter your choice: 4
+5 deleted from beginning.
+
+Enter your choice: 5
+30 deleted from end.
+
+Enter your choice: 8
+Linked List: 10 -> 20 -> null
+
+Enter your choice: 9
+Number of nodes: 2
+
+Enter your choice: 10
+Exiting program.
