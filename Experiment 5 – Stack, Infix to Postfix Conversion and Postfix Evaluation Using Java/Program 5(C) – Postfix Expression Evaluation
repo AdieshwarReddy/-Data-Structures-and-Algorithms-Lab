@@ -1,0 +1,210 @@
+// Experiment 5(C)
+// Postfix Expression Evaluation Using Stack
+
+import java.util.Scanner;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class PostfixEvaluation {
+
+    // Check whether token is an operator
+    public static boolean isOperator(String token) {
+
+        return token.length() == 1
+            && "+-*/%^".contains(token);
+    }
+
+    // Perform arithmetic operation
+    public static double calculate(
+        double a, double b, String operator
+    ) {
+
+        switch (operator) {
+
+            case "+":
+                return a + b;
+
+            case "-":
+                return a - b;
+
+            case "*":
+                return a * b;
+
+            case "/":
+
+                if (b == 0) {
+
+                    throw new ArithmeticException(
+                        "Division by zero."
+                    );
+                }
+
+                return a / b;
+
+            case "%":
+
+                if (b == 0) {
+
+                    throw new ArithmeticException(
+                        "Modulus by zero."
+                    );
+                }
+
+                return a % b;
+
+            case "^":
+
+                return Math.pow(a, b);
+
+            default:
+
+                throw new IllegalArgumentException(
+                    "Invalid operator."
+                );
+        }
+    }
+
+    // Evaluate postfix expression
+    public static double evaluate(String expression) {
+
+        Deque<Double> stack =
+            new ArrayDeque<>();
+
+        if (expression.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                "Empty expression."
+            );
+        }
+
+        String[] tokens =
+            expression.trim().split("\\s+");
+
+        for (String token : tokens) {
+
+            if (isOperator(token)) {
+
+                if (stack.size() < 2) {
+
+                    throw new IllegalArgumentException(
+                        "Insufficient operands."
+                    );
+                }
+
+                // Right operand
+                double b = stack.pop();
+
+                // Left operand
+                double a = stack.pop();
+
+                double result =
+                    calculate(a, b, token);
+
+                if (!Double.isFinite(result)) {
+
+                    throw new ArithmeticException(
+                        "Non-finite arithmetic result."
+                    );
+                }
+
+                stack.push(result);
+
+            } else {
+
+                try {
+
+                    double value =
+                        Double.parseDouble(token);
+
+                    if (!Double.isFinite(value)) {
+
+                        throw new IllegalArgumentException(
+                            "Invalid numeric value."
+                        );
+                    }
+
+                    stack.push(value);
+
+                } catch (NumberFormatException e) {
+
+                    throw new IllegalArgumentException(
+                        "Invalid token: " + token
+                    );
+                }
+            }
+        }
+
+        if (stack.size() != 1) {
+
+            throw new IllegalArgumentException(
+                "Invalid postfix expression."
+            );
+        }
+
+        return stack.pop();
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println(
+            "Enter postfix expression with space-separated tokens:"
+        );
+
+        String expression = sc.nextLine();
+
+        try {
+
+            double result = evaluate(expression);
+
+            System.out.println(
+                "Postfix Expression: " + expression
+            );
+
+            System.out.println(
+                "Result: " + result
+            );
+
+        } catch (
+            IllegalArgumentException
+            | ArithmeticException e
+        ) {
+
+            System.out.println(
+                "Error: " + e.getMessage()
+            );
+        }
+
+        sc.close();
+    }
+}
+
+
+
+
+Sample output 1 – Basic evaluation
+Enter postfix expression with space-separated tokens:
+2 3 4 * +
+Postfix Expression: 2 3 4 * +
+Result: 14.0
+
+
+Sample output 2 – Multi-digit operands
+Enter postfix expression with space-separated tokens:
+12 3 4 * +
+Postfix Expression: 12 3 4 * +
+Result: 24.0
+
+
+Sample output 3 – Division
+Enter postfix expression with space-separated tokens:
+10 4 /
+Postfix Expression: 10 4 /
+Result: 2.5
+
+
+Sample output 4 – Division by zero
+Enter postfix expression with space-separated tokens:
+10 0 /
+Error: Division by zero.
