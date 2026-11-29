@@ -1,0 +1,241 @@
+## Experiment 4: Quick Sort and Merge Sort
+
+**Q1. What is Divide and Conquer?**
+
+Ans: An algorithmic technique that divides a problem into smaller subproblems, solves them independently and combines their solutions when necessary.
+
+**Q2. What are the three steps of Divide and Conquer?**
+
+Ans: Divide, Conquer and Combine.
+
+**Q3. Give examples of Divide and Conquer algorithms.**
+
+Ans: Quick Sort, Merge Sort and Binary Search.
+
+**Q4. What is Quick Sort?**
+
+Ans: A sorting algorithm that partitions an array around a pivot and recursively sorts the resulting partitions.
+
+**Q5. Who developed Quick Sort?**
+
+Ans: Tony Hoare.
+
+**Q6. What is a pivot?**
+
+Ans: An element selected to divide an array into partitions.
+
+**Q7. What is partitioning?**
+
+Ans: Rearranging elements around a pivot according to their comparison with the pivot.
+
+**Q8. Which pivot is selected in this experiment?**
+
+Ans: The last element of the current subarray.
+
+**Q9. What is Lomuto partitioning?**
+
+Ans: A partitioning scheme that places the selected pivot in its final sorted position and separates elements according to their values.
+
+**Q10. What is Hoare partitioning?**
+
+Ans: A partitioning scheme that uses two indices moving toward each other to divide an array.
+
+**Q11. What is the best-case time complexity of Quick Sort?**
+
+Ans: O(n log n).
+
+**Q12. What is the average-case time complexity of Quick Sort?**
+
+Ans: O(n log n).
+
+**Q13. What is the worst-case time complexity of Quick Sort?**
+
+Ans: O(n^2).
+
+**Q14. When does the best case of Quick Sort occur?**
+
+Ans: When the pivot repeatedly divides the array into approximately equal partitions.
+
+**Q15. When does the worst case of Quick Sort occur?**
+
+Ans: When the pivot repeatedly creates highly unbalanced partitions.
+
+**Q16. What is the average auxiliary space complexity of recursive Quick Sort?**
+
+Ans: O(log n).
+
+**Q17. What is the worst-case auxiliary space complexity of recursive Quick Sort?**
+
+Ans: O(n).
+
+**Q18. Is standard Quick Sort stable?**
+
+Ans: No, it is generally unstable.
+
+**Q19. Is Quick Sort an in-place sorting algorithm?**
+
+Ans: Its standard partitioning operation is in-place, although recursive calls require stack memory.
+
+**Q20. What is the base condition of Quick Sort?**
+
+Ans: Recursion stops when low is greater than or equal to high.
+
+**Q21. Why is pivot selection important?**
+
+Ans: It determines partition sizes and influences the performance of Quick Sort.
+
+**Q22. What happens when the last element is always selected as pivot for an already sorted array?**
+
+Ans: Standard Lomuto Quick Sort produces highly unbalanced partitions and takes O(n^2) time.
+
+**Q23. How can Quick Sort reduce the likelihood of worst-case behavior?**
+
+Ans: By using randomized pivot selection or suitable pivot-selection strategies.
+
+**Q24. What is randomized Quick Sort?**
+
+Ans: A version of Quick Sort that randomly selects a pivot to reduce dependence on the original input ordering.
+
+**Q25. What is the purpose of the swap() function?**
+
+Ans: To exchange two elements in the array.
+
+**Q26. What does the partition() function return in this experiment?**
+
+Ans: The final index of the pivot.
+
+**Q27. Why is the pivot excluded from subsequent recursive calls?**
+
+Ans: Because it is already placed in its final sorted position.
+
+**Q28. Can Quick Sort handle duplicate elements?**
+
+Ans: Yes, although many duplicates can cause unbalanced partitions in the standard Lomuto implementation.
+
+**Q29. What is three-way partitioning?**
+
+Ans: A partitioning technique that divides elements into groups smaller than, equal to and greater than the pivot.
+
+**Q30. What is the recurrence relation for balanced Quick Sort?**
+
+Ans: T(n) = 2T(n/2) + O(n).
+
+**Q31. What is Merge Sort?**
+
+Ans: A sorting algorithm that recursively divides an array into smaller subarrays and merges them in sorted order.
+
+**Q32. Who developed Merge Sort?**
+
+Ans: John von Neumann.
+
+**Q33. Which algorithmic technique is used in Merge Sort?**
+
+Ans: Divide and Conquer.
+
+**Q34. What is the best-case time complexity of standard Merge Sort?**
+
+Ans: O(n log n).
+
+**Q35. What is the average-case time complexity of Merge Sort?**
+
+Ans: O(n log n).
+
+**Q36. What is the worst-case time complexity of Merge Sort?**
+
+Ans: O(n log n).
+
+**Q37. What is the auxiliary space complexity of array-based Merge Sort?**
+
+Ans: O(n).
+
+**Q38. What is the recursion stack complexity of Merge Sort?**
+
+Ans: O(log n).
+
+**Q39. Is Merge Sort stable?**
+
+Ans: Yes, when equal elements from the left subarray are selected before equal elements from the right subarray.
+
+**Q40. Is standard array-based Merge Sort in-place?**
+
+Ans: No. It requires additional temporary arrays.
+
+**Q41. What is the base condition of Merge Sort?**
+
+Ans: Recursion stops when the subarray contains zero or one element.
+
+**Q42. What is merging?**
+
+Ans: Combining two sorted subarrays into a single sorted array.
+
+**Q43. Why are temporary arrays used in Merge Sort?**
+
+Ans: To preserve the elements of both halves while merging them into the original array.
+
+**Q44. What is the recurrence relation of Merge Sort?**
+
+Ans: T(n) = 2T(n/2) + O(n).
+
+**Q45. Why does Merge Sort take O(n log n) time?**
+
+Ans: The recursion has approximately log n levels, and merging requires O(n) total work at each level.
+
+**Q46. What is the time complexity of merging two sorted arrays of sizes m and n?**
+
+Ans: O(m+n).
+
+**Q47. What is the purpose of the middle index?**
+
+Ans: To divide the current array range into two smaller subarrays.
+
+**Q48. Why is left + (right-left)/2 used to calculate the middle index?**
+
+Ans: To avoid potential integer overflow from directly adding left and right.
+
+**Q49. Which algorithm is suitable for external sorting?**
+
+Ans: Merge Sort.
+
+**Q50. What is external sorting?**
+
+Ans: Sorting data that is too large to fit entirely into main memory.
+
+**Q51. Which sorting algorithm is suitable for linked lists?**
+
+Ans: Merge Sort, because linked lists can be split and merged efficiently using links.
+
+**Q52. What is the main difference between Quick Sort and Merge Sort?**
+
+Ans: Quick Sort performs partitioning before recursive calls, whereas Merge Sort divides first and performs merging after recursive calls.
+
+**Q53. Which algorithm provides guaranteed O(n log n) worst-case performance?**
+
+Ans: Merge Sort.
+
+**Q54. Which algorithm generally requires less auxiliary memory for array sorting?**
+
+Ans: Quick Sort with reasonably balanced partitions.
+
+**Q55. Which algorithm is preferred when sorting stability is required?**
+
+Ans: Merge Sort.
+
+**Q56. What is recursion?**
+
+Ans: A programming technique in which a function calls itself to solve smaller instances of a problem.
+
+**Q57. What is a recursive base case?**
+
+Ans: A condition that terminates recursive function calls.
+
+**Q58. What is stack overflow in recursive algorithms?**
+
+Ans: An error that occurs when recursive calls exceed the available call stack capacity.
+
+**Q59. Why is Arrays.sort() not used in this experiment?**
+
+Ans: The objective is to manually implement and understand Quick Sort and Merge Sort.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Quick Sort and Merge Sort using Java and understand their working principles, recursion, partitioning, merging and complexity.
