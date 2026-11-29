@@ -1,0 +1,17 @@
+Open the terminal inside your repository.
+cd 03_Basic_Sorting
+
+
+Program 3(A):
+javac BubbleSort.java
+java BubbleSort
+
+
+Program 3(B):
+javac SelectionSort.java
+java SelectionSort
+
+
+Program 3(C):
+javac StringSorting.java
+java StringSorting
