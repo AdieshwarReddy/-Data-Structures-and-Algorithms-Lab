@@ -1,0 +1,165 @@
+// Experiment 4(B)
+// Merge Sort Using Java
+
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class MergeSort {
+
+    // Merge two sorted subarrays
+    public static void merge(
+        int[] arr, int left, int mid, int right
+    ) {
+
+        int n1 = mid - left + 1;
+
+        int n2 = right - mid;
+
+        // Create temporary arrays
+        int[] L = new int[n1];
+
+        int[] R = new int[n2];
+
+        // Copy elements into left array
+        for (int i = 0; i < n1; i++) {
+
+            L[i] = arr[left + i];
+        }
+
+        // Copy elements into right array
+        for (int j = 0; j < n2; j++) {
+
+            R[j] = arr[mid + 1 + j];
+        }
+
+        int i = 0;
+
+        int j = 0;
+
+        int k = left;
+
+        // Merge temporary arrays
+        while (i < n1 && j < n2) {
+
+            if (L[i] <= R[j]) {
+
+                arr[k] = L[i];
+
+                i++;
+
+            } else {
+
+                arr[k] = R[j];
+
+                j++;
+            }
+
+            k++;
+        }
+
+        // Copy remaining left elements
+        while (i < n1) {
+
+            arr[k] = L[i];
+
+            i++;
+
+            k++;
+        }
+
+        // Copy remaining right elements
+        while (j < n2) {
+
+            arr[k] = R[j];
+
+            j++;
+
+            k++;
+        }
+
+        System.out.println(
+            "Merged: "
+            + Arrays.toString(
+                Arrays.copyOfRange(arr, left, right + 1)
+            )
+        );
+    }
+
+    // Merge Sort function
+    public static void mergeSort(
+        int[] arr, int left, int right
+    ) {
+
+        if (left < right) {
+
+            int mid = left + (right - left) / 2;
+
+            // Sort left half
+            mergeSort(arr, left, mid);
+
+            // Sort right half
+            mergeSort(arr, mid + 1, right);
+
+            // Merge sorted halves
+            merge(arr, left, mid, right);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print(
+            "Enter number of elements: "
+        );
+
+        int n = sc.nextInt();
+
+        if (n < 0) {
+
+            System.out.println("Invalid array size.");
+
+            sc.close();
+
+            return;
+        }
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println(
+            "Original Array: "
+            + Arrays.toString(arr)
+        );
+
+        mergeSort(arr, 0, n - 1);
+
+        System.out.println(
+            "Sorted Array: "
+            + Arrays.toString(arr)
+        );
+
+        sc.close();
+    }
+}
+
+
+
+Sample output
+Enter number of elements: 7
+Enter array elements:
+38 27 43 3 9 82 10
+Original Array: [38, 27, 43, 3, 9, 82, 10]
+Merged: [27, 38]
+Merged: [3, 43]
+Merged: [3, 27, 38, 43]
+Merged: [9, 82]
+Merged: [9, 10, 82]
+Merged: [3, 9, 10, 27, 38, 43, 82]
+Sorted Array: [3, 9, 10, 27, 38, 43, 82]
