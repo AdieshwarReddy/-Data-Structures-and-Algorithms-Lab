@@ -1,0 +1,12 @@
+Open the terminal inside your repository.
+cd 06_Queue
+
+
+Program 6(A):
+javac ArrayQueue.java
+java ArrayQueue
+
+
+Program 6(B):
+javac CircularQueue.java
+java CircularQueue
