@@ -1,0 +1,241 @@
+## Experiment 5: Stack and Expression Evaluation
+
+**Q1. What is a stack?**
+
+Ans: A stack is a linear data structure that follows the Last In First Out principle.
+
+**Q2. What is the full form of LIFO?**
+
+Ans: Last In First Out.
+
+**Q3. Give a real-life example of a stack.**
+
+Ans: A stack of plates, where the last plate placed on top is removed first.
+
+**Q4. What are the basic stack operations?**
+
+Ans: Push, pop, peek, isEmpty and isFull.
+
+**Q5. What is the push operation?**
+
+Ans: Inserting an element at the top of the stack.
+
+**Q6. What is the pop operation?**
+
+Ans: Removing the top element from the stack.
+
+**Q7. What is the peek operation?**
+
+Ans: Retrieving the top element without removing it.
+
+**Q8. What is the top variable?**
+
+Ans: A variable that stores the index of the current top element in an array-based stack.
+
+**Q9. What is the initial value of top?**
+
+Ans: -1 in this implementation.
+
+**Q10. What is stack overflow?**
+
+Ans: Attempting to insert an element into a full fixed-capacity stack.
+
+**Q11. What is stack underflow?**
+
+Ans: Attempting to remove or access an element from an empty stack.
+
+**Q12. How do you check whether an array stack is empty?**
+
+Ans: By checking whether top equals -1.
+
+**Q13. How do you check whether an array stack is full?**
+
+Ans: By checking whether top equals capacity - 1.
+
+**Q14. How do you calculate the current stack size?**
+
+Ans: top + 1.
+
+**Q15. What is the time complexity of push?**
+
+Ans: O(1) for a fixed-capacity array stack.
+
+**Q16. What is the time complexity of pop?**
+
+Ans: O(1).
+
+**Q17. What is the time complexity of peek?**
+
+Ans: O(1).
+
+**Q18. What is the time complexity of displaying all stack elements?**
+
+Ans: O(n).
+
+**Q19. What is the storage complexity of an array stack?**
+
+Ans: O(capacity).
+
+**Q20. Can a stack be implemented using a linked list?**
+
+Ans: Yes.
+
+**Q21. What is the difference between a stack and a queue?**
+
+Ans: A stack follows LIFO, whereas a queue follows FIFO.
+
+**Q22. What is an infix expression?**
+
+Ans: An expression in which operators are placed between operands.
+
+**Q23. Give an example of an infix expression.**
+
+Ans: A+B.
+
+**Q24. What is a prefix expression?**
+
+Ans: An expression in which operators are placed before operands.
+
+**Q25. Give an example of a prefix expression.**
+
+Ans: +AB.
+
+**Q26. What is a postfix expression?**
+
+Ans: An expression in which operators are placed after operands.
+
+**Q27. Give an example of a postfix expression.**
+
+Ans: AB+.
+
+**Q28. What is another name for postfix notation?**
+
+Ans: Reverse Polish Notation.
+
+**Q29. What is another name for prefix notation?**
+
+Ans: Polish Notation.
+
+**Q30. What is an operand?**
+
+Ans: A value or variable on which an operator performs an operation.
+
+**Q31. What is an operator?**
+
+Ans: A symbol representing an operation such as addition or multiplication.
+
+**Q32. What is operator precedence?**
+
+Ans: The priority that determines which operators are evaluated before others.
+
+**Q33. What is operator associativity?**
+
+Ans: The direction used to group operators having equal precedence.
+
+**Q34. Which arithmetic operator has the highest precedence in this experiment?**
+
+Ans: Exponentiation, represented by ^.
+
+**Q35. What is the associativity of exponentiation?**
+
+Ans: Right to left.
+
+**Q36. What is the associativity of addition and subtraction?**
+
+Ans: Left to right.
+
+**Q37. Why is a stack used for infix to postfix conversion?**
+
+Ans: To temporarily store operators and parentheses while maintaining correct precedence and associativity.
+
+**Q38. What happens when an operand is encountered during infix conversion?**
+
+Ans: It is directly appended to the postfix expression.
+
+**Q39. What happens when an opening parenthesis is encountered?**
+
+Ans: It is pushed onto the operator stack.
+
+**Q40. What happens when a closing parenthesis is encountered?**
+
+Ans: Operators are popped until the corresponding opening parenthesis is found.
+
+**Q41. Are parentheses included in the postfix expression?**
+
+Ans: No.
+
+**Q42. What is the postfix expression of A+B*C?**
+
+Ans: A B C * +.
+
+**Q43. What is the postfix expression of (A+B)*C?**
+
+Ans: A B + C *.
+
+**Q44. What is the postfix expression of A^B^C?**
+
+Ans: A B C ^ ^.
+
+**Q45. What is the time complexity of infix to postfix conversion?**
+
+Ans: O(n).
+
+**Q46. What is the auxiliary space complexity of infix to postfix conversion?**
+
+Ans: O(n).
+
+**Q47. How is a postfix expression evaluated?**
+
+Ans: Operands are pushed onto a stack, and operators pop the required operands, calculate results and push them back.
+
+**Q48. Why is operand order important during postfix evaluation?**
+
+Ans: Operations such as subtraction and division produce different results when operand order is reversed.
+
+**Q49. Which operand is popped first during postfix evaluation?**
+
+Ans: The right operand.
+
+**Q50. What is the result of the postfix expression 2 3 4 * +?**
+
+Ans: 14.
+
+**Q51. What is the result of the postfix expression 10 5 -?**
+
+Ans: 5.
+
+**Q52. What is the result of the postfix expression 2 3 ^?**
+
+Ans: 8.
+
+**Q53. How many values should remain after evaluating a valid postfix expression?**
+
+Ans: Exactly one value.
+
+**Q54. What happens when an operator has insufficient operands?**
+
+Ans: The expression is invalid and the program reports an error.
+
+**Q55. What is the time complexity of postfix evaluation?**
+
+Ans: O(n).
+
+**Q56. What is the auxiliary space complexity of postfix evaluation?**
+
+Ans: O(n).
+
+**Q57. What is ArrayDeque in Java?**
+
+Ans: A resizable double-ended queue implementation that can also be used as a stack.
+
+**Q58. Does the ^ operator perform exponentiation directly in Java?**
+
+Ans: No. In Java, ^ represents bitwise XOR. Math.pow() is used for exponentiation.
+
+**Q59. What are the applications of stacks?**
+
+Ans: Recursion, function calls, expression evaluation, compiler parsing, undo operations, DFS and backtracking.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement an array-based stack and understand infix to postfix conversion and postfix expression evaluation using Java.
