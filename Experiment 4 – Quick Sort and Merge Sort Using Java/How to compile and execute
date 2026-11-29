@@ -1,0 +1,12 @@
+Open the terminal inside your repository.
+cd 04_Advanced_Sorting
+
+
+Program 4(A):
+javac QuickSort.java
+java QuickSort
+
+
+Program 4(B):
+javac MergeSort.java
+java MergeSort
