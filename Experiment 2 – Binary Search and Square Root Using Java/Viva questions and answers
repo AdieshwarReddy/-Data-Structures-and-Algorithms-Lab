@@ -1,0 +1,241 @@
+## Experiment 2: Binary Search and Square Root
+
+**Q1. What is Binary Search?**
+
+Ans: Binary Search is an efficient searching algorithm that repeatedly divides a sorted search interval into two halves.
+
+**Q2. What is the prerequisite for Binary Search?**
+
+Ans: The array must be sorted according to the ordering used by the algorithm.
+
+**Q3. Which technique is used in Binary Search?**
+
+Ans: Divide and Conquer.
+
+**Q4. What is the best-case time complexity of Binary Search?**
+
+Ans: O(1).
+
+**Q5. What is the worst-case time complexity of Binary Search?**
+
+Ans: O(log n).
+
+**Q6. What is the average-case time complexity of Binary Search?**
+
+Ans: O(log n).
+
+**Q7. What is the auxiliary space complexity of iterative Binary Search?**
+
+Ans: O(1).
+
+**Q8. What is the auxiliary space complexity of recursive Binary Search?**
+
+Ans: O(log n) in the worst case due to recursive function calls.
+
+**Q9. What is the purpose of the low variable?**
+
+Ans: It represents the starting index of the current search interval.
+
+**Q10. What is the purpose of the high variable?**
+
+Ans: It represents the ending index of the current search interval.
+
+**Q11. What is the purpose of the mid variable?**
+
+Ans: It represents the middle index of the search interval.
+
+**Q12. How is the middle index calculated?**
+
+Ans: mid = low + (high - low) / 2.
+
+**Q13. Why is low + (high - low) / 2 preferred?**
+
+Ans: It avoids potential integer overflow caused by adding low and high directly.
+
+**Q14. What happens when the key equals the middle element?**
+
+Ans: The algorithm returns the middle index.
+
+**Q15. What happens when the key is greater than the middle element?**
+
+Ans: Searching continues in the right half of an ascending array.
+
+**Q16. What happens when the key is smaller than the middle element?**
+
+Ans: Searching continues in the left half of an ascending array.
+
+**Q17. When does Binary Search terminate unsuccessfully?**
+
+Ans: When low becomes greater than high.
+
+**Q18. What does Binary Search return if the key is absent?**
+
+Ans: The implemented program returns -1.
+
+**Q19. Can Binary Search work on unsorted arrays?**
+
+Ans: It cannot reliably produce correct results on arbitrary unsorted arrays.
+
+**Q20. Can Binary Search be implemented recursively?**
+
+Ans: Yes.
+
+**Q21. What is the difference between Linear Search and Binary Search?**
+
+Ans: Linear Search examines elements sequentially, whereas Binary Search repeatedly divides a sorted search interval into halves.
+
+**Q22. Which algorithm is generally faster for large sorted arrays?**
+
+Ans: Binary Search.
+
+**Q23. Can Binary Search handle duplicate elements?**
+
+Ans: Yes, but standard Binary Search may return any matching index.
+
+**Q24. How can Binary Search find the first occurrence of a duplicate element?**
+
+Ans: Store the matching index and continue searching the left half.
+
+**Q25. How can Binary Search find the last occurrence?**
+
+Ans: Store the matching index and continue searching the right half.
+
+**Q26. Can Binary Search work on descending arrays?**
+
+Ans: Yes, by reversing the comparison conditions.
+
+**Q27. Why is Binary Search inefficient on ordinary linked lists?**
+
+Ans: Linked lists do not provide constant-time random access to the middle element.
+
+**Q28. What is a logarithm?**
+
+Ans: A logarithm represents the exponent to which a base must be raised to obtain a given number.
+
+**Q29. Why is Binary Search logarithmic?**
+
+Ans: Because the search interval is reduced approximately by half during every iteration.
+
+**Q30. What is Divide and Conquer?**
+
+Ans: An algorithmic technique that reduces a problem into smaller subproblems and solves the required subproblems.
+
+**Q31. What is a square root?**
+
+Ans: A square root of a number is a value whose square equals that number.
+
+**Q32. What is a perfect square?**
+
+Ans: A non-negative integer that is the square of an integer.
+
+**Q33. Give examples of perfect squares.**
+
+Ans: 0, 1, 4, 9, 16, 25 and 36.
+
+**Q34. What is the square root of 25?**
+
+Ans: The principal square root is 5.
+
+**Q35. What is an integer square root?**
+
+Ans: The largest integer whose square is less than or equal to the given non-negative number.
+
+**Q36. What is the integer square root of 27?**
+
+Ans: 5.
+
+**Q37. What is the approximate decimal square root of 27?**
+
+Ans: 5.196152.
+
+**Q38. Why can Binary Search be used to find square roots?**
+
+Ans: Because the square function is monotonically increasing over non-negative values.
+
+**Q39. What is a monotonic function?**
+
+Ans: A function that is consistently non-decreasing or non-increasing over its domain.
+
+**Q40. What is the initial search interval for the square root of a non-negative integer N?**
+
+Ans: The interval from 0 to N.
+
+**Q41. What happens when mid squared equals N?**
+
+Ans: Mid is an exact square root.
+
+**Q42. What happens when mid squared is smaller than N?**
+
+Ans: The algorithm searches the right half.
+
+**Q43. What happens when mid squared is greater than N?**
+
+Ans: The algorithm searches the left half.
+
+**Q44. Why is an answer variable used in integer square root calculation?**
+
+Ans: It stores the largest valid candidate found so far.
+
+**Q45. What is the time complexity of integer square root using Binary Search?**
+
+Ans: O(log(N+1)) in the worst case.
+
+**Q46. What is the auxiliary space complexity of the square root algorithm?**
+
+Ans: O(1).
+
+**Q47. Why is the long data type used for integer square root calculation?**
+
+Ans: To prevent integer overflow when multiplying large middle values.
+
+**Q48. What is integer overflow?**
+
+Ans: A condition in which an arithmetic result exceeds the range of its integer data type.
+
+**Q49. What is the maximum value of Java int?**
+
+Ans: 2147483647.
+
+**Q50. What is the square root of zero?**
+
+Ans: 0.
+
+**Q51. What is the principal square root of one?**
+
+Ans: 1.
+
+**Q52. Do negative numbers have real square roots?**
+
+Ans: No. Their square roots can be represented using complex numbers.
+
+**Q53. Which Java built-in method calculates square roots?**
+
+Ans: Math.sqrt().
+
+**Q54. Why is Math.sqrt() not used in this experiment?**
+
+Ans: The objective is to implement the square root calculation using Binary Search.
+
+**Q55. What is floating-point precision?**
+
+Ans: The limited accuracy with which real numbers can be represented using floating-point data types.
+
+**Q56. What is the purpose of %.6f in Java?**
+
+Ans: It formats a floating-point value to six decimal places.
+
+**Q57. What is the purpose of the isSorted() method?**
+
+Ans: It checks whether the array is arranged in non-decreasing order.
+
+**Q58. What is the time complexity of checking whether an array is sorted?**
+
+Ans: O(n).
+
+**Q59. What is Binary Search on Answer?**
+
+Ans: A technique that searches a range of possible answers using a monotonic condition rather than directly searching array elements.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Binary Search on sorted integer arrays and calculate integer and approximate decimal square roots using Java.
