@@ -1,0 +1,13 @@
+ How to compile and execute
+Open the terminal inside your repository.
+cd 08_Doubly_Linked_List
+
+
+Program 8(A):
+javac DoublyLinkedList.java
+java DoublyLinkedList
+
+
+Program 8(B):
+javac LinkedListQueue.java
+java LinkedListQueue
