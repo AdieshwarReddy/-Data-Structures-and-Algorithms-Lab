@@ -1,0 +1,12 @@
+Open the terminal inside your repository.
+cd 07_Singly_Linked_List
+
+
+Program 7(A):
+javac SinglyLinkedList.java
+java SinglyLinkedList
+
+
+Program 7(B):
+javac LinkedListStack.java
+java LinkedListStack
