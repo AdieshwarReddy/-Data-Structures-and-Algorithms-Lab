@@ -1,0 +1,81 @@
+// Experiment 1(B)
+// Substring Search Using Linear Search Concept
+
+import java.util.Scanner;
+
+public class SubstringSearch {
+
+    public static int substringSearch(
+        String text, String pattern
+    ) {
+
+        int n = text.length();
+        int m = pattern.length();
+
+        if (m == 0) {
+            return 0;
+        }
+
+        for (int i = 0; i <= n - m; i++) {
+
+            int j;
+
+            for (j = 0; j < m; j++) {
+
+                if (text.charAt(i + j)
+                    != pattern.charAt(j)) {
+
+                    break;
+                }
+            }
+
+            if (j == m) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the main string: ");
+        String text = sc.nextLine();
+
+        System.out.print("Enter the substring: ");
+        String pattern = sc.nextLine();
+
+        int result = substringSearch(text, pattern);
+
+        if (result == -1) {
+
+            System.out.println("Substring not found.");
+
+        } else {
+
+            System.out.println(
+                "Substring found at index: " + result
+            );
+
+            System.out.println(
+                "Substring found at position: " + (result + 1)
+            );
+        }
+
+        sc.close();
+    }
+}
+
+
+Sample output 1 – Substring found
+Enter the main string: Hello World
+Enter the substring: World
+Substring found at index: 6
+Substring found at position: 7
+
+Sample output 2 – Substring not found
+Enter the main string: Data Structures
+Enter the substring: Python
+Substring not found.
