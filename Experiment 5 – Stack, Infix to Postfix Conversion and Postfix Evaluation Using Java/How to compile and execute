@@ -1,0 +1,18 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 05_Stack
+
+
+Program 5(A):
+javac ArrayStack.java
+java ArrayStack
+
+
+Program 5(B):
+javac InfixToPostfix.java
+java InfixToPostfix
+
+
+Program 5(C):
+javac PostfixEvaluation.java
+java PostfixEvaluation
