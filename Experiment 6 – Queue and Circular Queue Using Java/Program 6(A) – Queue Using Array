@@ -1,0 +1,272 @@
+// Experiment 6(A)
+// Linear Queue Implementation Using Array
+
+import java.util.Scanner;
+
+public class ArrayQueue {
+
+    private int[] queue;
+    private int front;
+    private int rear;
+    private int capacity;
+
+    // Constructor
+    public ArrayQueue(int capacity) {
+
+        this.capacity = capacity;
+
+        queue = new int[capacity];
+
+        front = -1;
+        rear = -1;
+    }
+
+    // Check whether queue is empty
+    public boolean isEmpty() {
+
+        return front == -1;
+    }
+
+    // Check whether queue is full
+    public boolean isFull() {
+
+        return rear == capacity - 1;
+    }
+
+    // Enqueue operation
+    public void enqueue(int value) {
+
+        if (isFull()) {
+
+            System.out.println("Queue Overflow!");
+
+            return;
+        }
+
+        if (isEmpty()) {
+
+            front = 0;
+        }
+
+        queue[++rear] = value;
+
+        System.out.println(
+            value + " inserted into the queue."
+        );
+    }
+
+    // Dequeue operation
+    public void dequeue() {
+
+        if (isEmpty()) {
+
+            System.out.println("Queue Underflow!");
+
+            return;
+        }
+
+        int value = queue[front];
+
+        if (front == rear) {
+
+            front = -1;
+            rear = -1;
+
+        } else {
+
+            front++;
+        }
+
+        System.out.println(
+            value + " removed from the queue."
+        );
+    }
+
+    // Peek operation
+    public void peek() {
+
+        if (isEmpty()) {
+
+            System.out.println("Queue is empty.");
+
+            return;
+        }
+
+        System.out.println(
+            "Front element: " + queue[front]
+        );
+    }
+
+    // Display operation
+    public void display() {
+
+        if (isEmpty()) {
+
+            System.out.println("Queue is empty.");
+
+            return;
+        }
+
+        System.out.print(
+            "Queue elements (Front to Rear): "
+        );
+
+        for (int i = front; i <= rear; i++) {
+
+            System.out.print(queue[i] + " ");
+        }
+
+        System.out.println();
+    }
+
+    // Return current queue size
+    public int size() {
+
+        if (isEmpty()) {
+
+            return 0;
+        }
+
+        return rear - front + 1;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter queue capacity: ");
+
+        int capacity = sc.nextInt();
+
+        if (capacity <= 0) {
+
+            System.out.println("Invalid capacity.");
+
+            sc.close();
+
+            return;
+        }
+
+        ArrayQueue q = new ArrayQueue(capacity);
+
+        int choice;
+
+        do {
+
+            System.out.println("\n--- QUEUE MENU ---");
+
+            System.out.println("1. Enqueue");
+            System.out.println("2. Dequeue");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Size");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter element: ");
+
+                    int value = sc.nextInt();
+
+                    q.enqueue(value);
+
+                    break;
+
+                case 2:
+
+                    q.dequeue();
+
+                    break;
+
+                case 3:
+
+                    q.peek();
+
+                    break;
+
+                case 4:
+
+                    q.display();
+
+                    break;
+
+                case 5:
+
+                    System.out.println(
+                        "Queue size: " + q.size()
+                    );
+
+                    break;
+
+                case 6:
+
+                    System.out.println(
+                        "Exiting program."
+                    );
+
+                    break;
+
+                default:
+
+                    System.out.println(
+                        "Invalid choice."
+                    );
+            }
+
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
+
+
+Sample output
+Enter queue capacity: 3
+
+--- QUEUE MENU ---
+1. Enqueue
+2. Dequeue
+3. Peek
+4. Display
+5. Size
+6. Exit
+
+Enter your choice: 1
+Enter element: 10
+10 inserted into the queue.
+
+Enter your choice: 1
+Enter element: 20
+20 inserted into the queue.
+
+Enter your choice: 1
+Enter element: 30
+30 inserted into the queue.
+
+Enter your choice: 4
+Queue elements (Front to Rear): 10 20 30
+
+Enter your choice: 3
+Front element: 10
+
+Enter your choice: 2
+10 removed from the queue.
+
+Enter your choice: 4
+Queue elements (Front to Rear): 20 30
+
+Enter your choice: 1
+Enter element: 40
+Queue Overflow!
+
+Enter your choice: 5
+Queue size: 2
+
+Enter your choice: 6
+Exiting program.
