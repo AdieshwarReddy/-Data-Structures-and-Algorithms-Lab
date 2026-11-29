@@ -1,0 +1,270 @@
+// Experiment 5(B)
+// Infix to Postfix Conversion Using Stack
+
+import java.util.Scanner;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.ArrayList;
+import java.util.List;
+
+public class InfixToPostfix {
+
+    // Return operator precedence
+    public static int precedence(char ch) {
+
+        switch (ch) {
+
+            case '+':
+            case '-':
+                return 1;
+
+            case '*':
+            case '/':
+            case '%':
+                return 2;
+
+            case '^':
+                return 3;
+
+            default:
+                return -1;
+        }
+    }
+
+    // Check whether character is an operator
+    public static boolean isOperator(char ch) {
+
+        return precedence(ch) != -1;
+    }
+
+    // Convert infix expression into postfix
+    public static String convert(String infix) {
+
+        Deque<Character> stack =
+            new ArrayDeque<>();
+
+        List<String> postfix =
+            new ArrayList<>();
+
+        boolean expectOperand = true;
+
+        for (int i = 0; i < infix.length(); i++) {
+
+            char ch = infix.charAt(i);
+
+            // Ignore whitespace
+            if (Character.isWhitespace(ch)) {
+                continue;
+            }
+
+            // Process operands
+            if (Character.isLetterOrDigit(ch)
+                || ch == '_') {
+
+                if (!expectOperand) {
+
+                    throw new IllegalArgumentException(
+                        "Missing operator."
+                    );
+                }
+
+                StringBuilder operand =
+                    new StringBuilder();
+
+                while (i < infix.length()) {
+
+                    char current = infix.charAt(i);
+
+                    if (Character.isLetterOrDigit(current)
+                        || current == '_') {
+
+                        operand.append(current);
+
+                        i++;
+
+                    } else {
+
+                        break;
+                    }
+                }
+
+                i--;
+
+                postfix.add(operand.toString());
+
+                expectOperand = false;
+            }
+
+            // Opening parenthesis
+            else if (ch == '(') {
+
+                if (!expectOperand) {
+
+                    throw new IllegalArgumentException(
+                        "Missing operator before parenthesis."
+                    );
+                }
+
+                stack.push(ch);
+            }
+
+            // Closing parenthesis
+            else if (ch == ')') {
+
+                if (expectOperand) {
+
+                    throw new IllegalArgumentException(
+                        "Missing operand."
+                    );
+                }
+
+                while (!stack.isEmpty()
+                    && stack.peek() != '(') {
+
+                    postfix.add(
+                        String.valueOf(stack.pop())
+                    );
+                }
+
+                if (stack.isEmpty()) {
+
+                    throw new IllegalArgumentException(
+                        "Unbalanced parentheses."
+                    );
+                }
+
+                stack.pop();
+
+                expectOperand = false;
+            }
+
+            // Process operators
+            else if (isOperator(ch)) {
+
+                if (expectOperand) {
+
+                    throw new IllegalArgumentException(
+                        "Missing operand."
+                    );
+                }
+
+                while (!stack.isEmpty()
+                    && isOperator(stack.peek())
+                    && (
+                        precedence(stack.peek())
+                            > precedence(ch)
+
+                        || (
+                            precedence(stack.peek())
+                                == precedence(ch)
+
+                            && ch != '^'
+                        )
+                    )) {
+
+                    postfix.add(
+                        String.valueOf(stack.pop())
+                    );
+                }
+
+                stack.push(ch);
+
+                expectOperand = true;
+            }
+
+            // Invalid character
+            else {
+
+                throw new IllegalArgumentException(
+                    "Invalid character: " + ch
+                );
+            }
+        }
+
+        if (expectOperand) {
+
+            throw new IllegalArgumentException(
+                "Incomplete or empty expression."
+            );
+        }
+
+        // Pop remaining operators
+        while (!stack.isEmpty()) {
+
+            char ch = stack.pop();
+
+            if (ch == '(') {
+
+                throw new IllegalArgumentException(
+                    "Unbalanced parentheses."
+                );
+            }
+
+            postfix.add(String.valueOf(ch));
+        }
+
+        return String.join(" ", postfix);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print(
+            "Enter infix expression: "
+        );
+
+        String infix = sc.nextLine();
+
+        try {
+
+            String postfix = convert(infix);
+
+            System.out.println(
+                "Infix Expression: " + infix
+            );
+
+            System.out.println(
+                "Postfix Expression: " + postfix
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println(
+                "Error: " + e.getMessage()
+            );
+        }
+
+        sc.close();
+    }
+}
+
+
+
+Sample output 1 – Basic expression
+Enter infix expression: A+B*C
+Infix Expression: A+B*C
+Postfix Expression: A B C * +
+
+
+Sample output 2 – Expression with parentheses
+Enter infix expression: (A+B)*C
+Infix Expression: (A+B)*C
+Postfix Expression: A B + C *
+
+
+Sample output 3 – Multi-digit operands
+Enter infix expression: 12+3*4
+Infix Expression: 12+3*4
+Postfix Expression: 12 3 4 * +
+
+
+Sample output 4 – Exponentiation
+Enter infix expression: A^B^C
+Infix Expression: A^B^C
+Postfix Expression: A B C ^ ^
+
+
+Sample output 5 – Invalid expression
+Enter infix expression: (A+B
+Error: Unbalanced parentheses.
