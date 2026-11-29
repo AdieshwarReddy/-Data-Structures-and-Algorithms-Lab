@@ -1,0 +1,12 @@
+Open the terminal inside your repository.
+cd 11_Shortest_Path_Algorithms
+
+
+Program 11(A):
+javac Dijkstra.java
+java Dijkstra
+
+
+Program 11(B):
+javac FloydWarshall.java
+java FloydWarshall
