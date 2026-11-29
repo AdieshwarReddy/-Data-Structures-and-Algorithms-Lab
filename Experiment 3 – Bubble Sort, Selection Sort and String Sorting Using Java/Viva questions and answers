@@ -1,0 +1,241 @@
+## Experiment 3: Bubble Sort, Selection Sort and String Sorting
+
+**Q1. What is sorting?**
+
+Ans: Sorting is the process of arranging data in a specified order.
+
+**Q2. What are the common types of sorting order?**
+
+Ans: Ascending order, descending order and alphabetical order.
+
+**Q3. What is ascending order?**
+
+Ans: Arranging elements from the smallest to the largest.
+
+**Q4. What is descending order?**
+
+Ans: Arranging elements from the largest to the smallest.
+
+**Q5. What is Bubble Sort?**
+
+Ans: A sorting algorithm that repeatedly compares adjacent elements and swaps them if they are in the wrong order.
+
+**Q6. Why is it called Bubble Sort?**
+
+Ans: Larger elements gradually move toward the end of the array, similar to bubbles rising to the surface.
+
+**Q7. What is the best-case time complexity of optimized Bubble Sort?**
+
+Ans: O(n).
+
+**Q8. What is the worst-case time complexity of Bubble Sort?**
+
+Ans: O(n^2).
+
+**Q9. What is the average-case time complexity of Bubble Sort?**
+
+Ans: O(n^2).
+
+**Q10. What is the auxiliary space complexity of Bubble Sort?**
+
+Ans: O(1).
+
+**Q11. When does the best case of optimized Bubble Sort occur?**
+
+Ans: When the array is already sorted.
+
+**Q12. When does the worst case of Bubble Sort occur?**
+
+Ans: When distinct elements are arranged in reverse order.
+
+**Q13. Is Bubble Sort stable?**
+
+Ans: Yes, when equal elements are not swapped.
+
+**Q14. Is Bubble Sort an in-place sorting algorithm?**
+
+Ans: Yes.
+
+**Q15. What is the purpose of the swapped variable?**
+
+Ans: It detects whether any swaps occurred during the current pass.
+
+**Q16. What happens if no swaps occur during a pass?**
+
+Ans: The array is already sorted and optimized Bubble Sort terminates.
+
+**Q17. How many passes are required by Bubble Sort in the worst case?**
+
+Ans: At most n-1 passes for an array of n elements.
+
+**Q18. How many comparisons does Bubble Sort perform in the worst case?**
+
+Ans: n(n-1)/2 comparisons.
+
+**Q19. What is the purpose of n-i-1 in Bubble Sort?**
+
+Ans: It excludes elements already placed in their final sorted positions.
+
+**Q20. What is the main disadvantage of Bubble Sort?**
+
+Ans: Its quadratic time complexity makes it inefficient for large datasets.
+
+**Q21. What is Selection Sort?**
+
+Ans: A sorting algorithm that repeatedly selects the minimum element from the unsorted portion and places it in its correct position.
+
+**Q22. What is the best-case time complexity of Selection Sort?**
+
+Ans: O(n^2).
+
+**Q23. What is the average-case time complexity of Selection Sort?**
+
+Ans: O(n^2).
+
+**Q24. What is the worst-case time complexity of Selection Sort?**
+
+Ans: O(n^2).
+
+**Q25. What is the auxiliary space complexity of Selection Sort?**
+
+Ans: O(1).
+
+**Q26. Is standard Selection Sort stable?**
+
+Ans: No, it is generally unstable.
+
+**Q27. Is Selection Sort an in-place sorting algorithm?**
+
+Ans: Yes.
+
+**Q28. What is the purpose of minIndex?**
+
+Ans: It stores the index of the smallest element found in the unsorted portion.
+
+**Q29. How many comparisons does Selection Sort perform?**
+
+Ans: n(n-1)/2 comparisons.
+
+**Q30. What is the maximum number of swaps in Selection Sort?**
+
+Ans: At most n-1 swaps.
+
+**Q31. Why does Selection Sort perform fewer swaps than Bubble Sort in the worst case?**
+
+Ans: Selection Sort performs at most one swap per pass, whereas Bubble Sort may perform multiple swaps per pass.
+
+**Q32. Does standard Selection Sort terminate early for sorted arrays?**
+
+Ans: No. It continues searching for the minimum element during every pass.
+
+**Q33. What is the difference between Bubble Sort and Selection Sort?**
+
+Ans: Bubble Sort compares adjacent elements, while Selection Sort repeatedly finds the minimum remaining element.
+
+**Q34. Which algorithm is better for an already sorted array?**
+
+Ans: Optimized Bubble Sort because it terminates after one pass.
+
+**Q35. Which algorithm is useful when minimizing swaps is important?**
+
+Ans: Selection Sort.
+
+**Q36. What is a stable sorting algorithm?**
+
+Ans: An algorithm that preserves the original relative order of elements with equal sorting keys.
+
+**Q37. What is an unstable sorting algorithm?**
+
+Ans: An algorithm that may change the relative order of elements with equal sorting keys.
+
+**Q38. What is an in-place sorting algorithm?**
+
+Ans: An algorithm that rearranges elements within the original array using a small amount of extra memory.
+
+**Q39. What is an adaptive sorting algorithm?**
+
+Ans: An algorithm that can perform better when the input is already partially or completely sorted.
+
+**Q40. Is optimized Bubble Sort adaptive?**
+
+Ans: Yes.
+
+**Q41. Is standard Selection Sort adaptive?**
+
+Ans: No.
+
+**Q42. What is String Sorting?**
+
+Ans: Arranging strings according to a specified alphabetical or lexicographical order.
+
+**Q43. What is lexicographical order?**
+
+Ans: An ordering based on comparing sequences of characters from left to right.
+
+**Q44. Which Java method compares two strings lexicographically?**
+
+Ans: compareTo().
+
+**Q45. Which Java method compares strings without considering case differences?**
+
+Ans: compareToIgnoreCase().
+
+**Q46. What does a negative string comparison result indicate?**
+
+Ans: The first string precedes the second string according to the comparison method.
+
+**Q47. What does a positive string comparison result indicate?**
+
+Ans: The first string follows the second string.
+
+**Q48. What does a zero string comparison result indicate?**
+
+Ans: Both strings are equivalent according to the comparison method.
+
+**Q49. What is the difference between compareTo() and compareToIgnoreCase()?**
+
+Ans: compareTo() considers character case, whereas compareToIgnoreCase() ignores case differences.
+
+**Q50. Which sorting algorithm is used for strings in this experiment?**
+
+Ans: Optimized Bubble Sort.
+
+**Q51. Does the implemented String Sorting program modify the capitalization of strings?**
+
+Ans: No. It changes their order but preserves their original capitalization.
+
+**Q52. Why is nextLine() called after nextInt()?**
+
+Ans: To consume the remaining newline before reading complete strings.
+
+**Q53. What is the purpose of Arrays.toString()?**
+
+Ans: It converts an array into a readable string representation.
+
+**Q54. Which Java built-in method can sort arrays?**
+
+Ans: Arrays.sort().
+
+**Q55. Why is Arrays.sort() not used in this experiment?**
+
+Ans: The objective is to manually implement and understand sorting algorithms.
+
+**Q56. Can Bubble Sort and Selection Sort handle negative numbers?**
+
+Ans: Yes.
+
+**Q57. Can Bubble Sort and Selection Sort handle duplicate elements?**
+
+Ans: Yes.
+
+**Q58. What are the applications of sorting algorithms?**
+
+Ans: Searching, ranking, arranging records, organizing datasets and alphabetical listing.
+
+**Q59. Name two more efficient general-purpose comparison sorting algorithms.**
+
+Ans: Merge Sort and Quick Sort, with Quick Sort having O(n log n) average-case time complexity.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Bubble Sort, Selection Sort and alphabetical String Sorting using Java.
