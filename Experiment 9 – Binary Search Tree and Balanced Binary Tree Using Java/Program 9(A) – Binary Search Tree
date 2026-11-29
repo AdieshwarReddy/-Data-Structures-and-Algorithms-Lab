@@ -1,0 +1,477 @@
+// Experiment 9(A)
+// Binary Search Tree Implementation Using Java
+
+import java.util.Scanner;
+
+public class BinarySearchTree {
+
+    // Node structure
+    private static class Node {
+
+        int data;
+        Node left;
+        Node right;
+
+        Node(int data) {
+
+            this.data = data;
+            this.left = null;
+            this.right = null;
+        }
+    }
+
+    private Node root;
+
+    // Constructor
+    public BinarySearchTree() {
+
+        root = null;
+    }
+
+    // Recursive insertion
+    private Node insertRecursive(Node node, int data) {
+
+        if (node == null) {
+
+            return new Node(data);
+        }
+
+        if (data < node.data) {
+
+            node.left =
+                insertRecursive(node.left, data);
+
+        } else if (data > node.data) {
+
+            node.right =
+                insertRecursive(node.right, data);
+        }
+
+        return node;
+    }
+
+    // Insert a value
+    public void insert(int data) {
+
+        if (search(data)) {
+
+            System.out.println(
+                "Duplicate value ignored."
+            );
+
+            return;
+        }
+
+        root = insertRecursive(root, data);
+
+        System.out.println(
+            data + " inserted into BST."
+        );
+    }
+
+    // Recursive searching
+    private boolean searchRecursive(
+        Node node, int key
+    ) {
+
+        if (node == null) {
+
+            return false;
+        }
+
+        if (node.data == key) {
+
+            return true;
+        }
+
+        if (key < node.data) {
+
+            return searchRecursive(node.left, key);
+        }
+
+        return searchRecursive(node.right, key);
+    }
+
+    // Search for a value
+    public boolean search(int key) {
+
+        return searchRecursive(root, key);
+    }
+
+    // Inorder traversal
+    private void inorderRecursive(Node node) {
+
+        if (node != null) {
+
+            inorderRecursive(node.left);
+
+            System.out.print(node.data + " ");
+
+            inorderRecursive(node.right);
+        }
+    }
+
+    public void inorder() {
+
+        if (root == null) {
+
+            System.out.println("Tree is empty.");
+
+            return;
+        }
+
+        System.out.print("Inorder Traversal: ");
+
+        inorderRecursive(root);
+
+        System.out.println();
+    }
+
+    // Preorder traversal
+    private void preorderRecursive(Node node) {
+
+        if (node != null) {
+
+            System.out.print(node.data + " ");
+
+            preorderRecursive(node.left);
+
+            preorderRecursive(node.right);
+        }
+    }
+
+    public void preorder() {
+
+        if (root == null) {
+
+            System.out.println("Tree is empty.");
+
+            return;
+        }
+
+        System.out.print("Preorder Traversal: ");
+
+        preorderRecursive(root);
+
+        System.out.println();
+    }
+
+    // Postorder traversal
+    private void postorderRecursive(Node node) {
+
+        if (node != null) {
+
+            postorderRecursive(node.left);
+
+            postorderRecursive(node.right);
+
+            System.out.print(node.data + " ");
+        }
+    }
+
+    public void postorder() {
+
+        if (root == null) {
+
+            System.out.println("Tree is empty.");
+
+            return;
+        }
+
+        System.out.print("Postorder Traversal: ");
+
+        postorderRecursive(root);
+
+        System.out.println();
+    }
+
+    // Find minimum value
+    public void findMinimum() {
+
+        if (root == null) {
+
+            System.out.println("Tree is empty.");
+
+            return;
+        }
+
+        Node current = root;
+
+        while (current.left != null) {
+
+            current = current.left;
+        }
+
+        System.out.println(
+            "Minimum value: " + current.data
+        );
+    }
+
+    // Find maximum value
+    public void findMaximum() {
+
+        if (root == null) {
+
+            System.out.println("Tree is empty.");
+
+            return;
+        }
+
+        Node current = root;
+
+        while (current.right != null) {
+
+            current = current.right;
+        }
+
+        System.out.println(
+            "Maximum value: " + current.data
+        );
+    }
+
+    // Calculate tree height
+    private int heightRecursive(Node node) {
+
+        if (node == null) {
+
+            return 0;
+        }
+
+        int leftHeight =
+            heightRecursive(node.left);
+
+        int rightHeight =
+            heightRecursive(node.right);
+
+        return 1 + Math.max(
+            leftHeight, rightHeight
+        );
+    }
+
+    public int height() {
+
+        return heightRecursive(root);
+    }
+
+    // Count tree nodes
+    private int countRecursive(Node node) {
+
+        if (node == null) {
+
+            return 0;
+        }
+
+        return 1
+            + countRecursive(node.left)
+            + countRecursive(node.right);
+    }
+
+    public int countNodes() {
+
+        return countRecursive(root);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        BinarySearchTree bst =
+            new BinarySearchTree();
+
+        int choice;
+
+        do {
+
+            System.out.println(
+                "\n--- BINARY SEARCH TREE MENU ---"
+            );
+
+            System.out.println("1. Insert");
+            System.out.println("2. Search");
+            System.out.println("3. Inorder Traversal");
+            System.out.println("4. Preorder Traversal");
+            System.out.println("5. Postorder Traversal");
+            System.out.println("6. Find Minimum");
+            System.out.println("7. Find Maximum");
+            System.out.println("8. Find Height");
+            System.out.println("9. Count Nodes");
+            System.out.println("10. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter value: ");
+
+                    bst.insert(sc.nextInt());
+
+                    break;
+
+                case 2:
+
+                    System.out.print(
+                        "Enter value to search: "
+                    );
+
+                    int key = sc.nextInt();
+
+                    if (bst.search(key)) {
+
+                        System.out.println(
+                            key + " found in BST."
+                        );
+
+                    } else {
+
+                        System.out.println(
+                            key + " not found in BST."
+                        );
+                    }
+
+                    break;
+
+                case 3:
+
+                    bst.inorder();
+
+                    break;
+
+                case 4:
+
+                    bst.preorder();
+
+                    break;
+
+                case 5:
+
+                    bst.postorder();
+
+                    break;
+
+                case 6:
+
+                    bst.findMinimum();
+
+                    break;
+
+                case 7:
+
+                    bst.findMaximum();
+
+                    break;
+
+                case 8:
+
+                    System.out.println(
+                        "Height of tree: " + bst.height()
+                    );
+
+                    break;
+
+                case 9:
+
+                    System.out.println(
+                        "Number of nodes: "
+                        + bst.countNodes()
+                    );
+
+                    break;
+
+                case 10:
+
+                    System.out.println("Exiting program.");
+
+                    break;
+
+                default:
+
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 10);
+
+        sc.close();
+    }
+}
+
+
+Sample output
+--- BINARY SEARCH TREE MENU ---
+1. Insert
+2. Search
+3. Inorder Traversal
+4. Preorder Traversal
+5. Postorder Traversal
+6. Find Minimum
+7. Find Maximum
+8. Find Height
+9. Count Nodes
+10. Exit
+
+Enter your choice: 1
+Enter value: 50
+50 inserted into BST.
+
+Enter your choice: 1
+Enter value: 30
+30 inserted into BST.
+
+Enter your choice: 1
+Enter value: 70
+70 inserted into BST.
+
+Enter your choice: 1
+Enter value: 20
+20 inserted into BST.
+
+Enter your choice: 1
+Enter value: 40
+40 inserted into BST.
+
+Enter your choice: 1
+Enter value: 60
+60 inserted into BST.
+
+Enter your choice: 1
+Enter value: 80
+80 inserted into BST.
+
+Enter your choice: 3
+Inorder Traversal: 20 30 40 50 60 70 80
+
+Enter your choice: 4
+Preorder Traversal: 50 30 20 40 70 60 80
+
+Enter your choice: 5
+Postorder Traversal: 20 40 30 60 80 70 50
+
+Enter your choice: 2
+Enter value to search: 60
+60 found in BST.
+
+Enter your choice: 2
+Enter value to search: 100
+100 not found in BST.
+
+Enter your choice: 6
+Minimum value: 20
+
+Enter your choice: 7
+Maximum value: 80
+
+Enter your choice: 8
+Height of tree: 3
+
+Enter your choice: 9
+Number of nodes: 7
+
+Enter your choice: 1
+Enter value: 50
+Duplicate value ignored.
+
+Enter your choice: 10
+Exiting program.
