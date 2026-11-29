@@ -1,0 +1,241 @@
+## Experiment 8: Doubly Linked List and Linked List Queue
+
+**Q1. What is a Doubly Linked List?**
+
+Ans: A linear data structure in which each node contains data, a previous reference and a next reference.
+
+**Q2. What are the components of a Doubly Linked List node?**
+
+Ans: Previous reference, data and next reference.
+
+**Q3. What is the purpose of the previous reference?**
+
+Ans: It points to the preceding node.
+
+**Q4. What is the purpose of the next reference?**
+
+Ans: It points to the succeeding node.
+
+**Q5. What is head?**
+
+Ans: A reference to the first node of the linked list.
+
+**Q6. What is tail?**
+
+Ans: A reference to the last node of the linked list.
+
+**Q7. What is the initial value of head and tail?**
+
+Ans: Both are null.
+
+**Q8. What does the previous reference of the first node contain?**
+
+Ans: null.
+
+**Q9. What does the next reference of the last node contain?**
+
+Ans: null.
+
+**Q10. What is the difference between a Singly Linked List and a Doubly Linked List?**
+
+Ans: A Singly Linked List contains one reference per node, whereas a Doubly Linked List contains two references per node.
+
+**Q11. Can a Doubly Linked List be traversed in both directions?**
+
+Ans: Yes, using next and previous references.
+
+**Q12. What is forward traversal?**
+
+Ans: Visiting nodes from head to tail using next references.
+
+**Q13. What is backward traversal?**
+
+Ans: Visiting nodes from tail to head using previous references.
+
+**Q14. What is the time complexity of forward traversal?**
+
+Ans: O(n).
+
+**Q15. What is the time complexity of backward traversal?**
+
+Ans: O(n).
+
+**Q16. How is a node inserted at the beginning?**
+
+Ans: Connect the new node to the current head, update the previous reference of the old head and make the new node the head.
+
+**Q17. What is the time complexity of insertion at the beginning?**
+
+Ans: O(1).
+
+**Q18. How is a node inserted at the end?**
+
+Ans: Connect the new node to the current tail and update tail to the new node.
+
+**Q19. What is the time complexity of insertion at the end when tail is maintained?**
+
+Ans: O(1).
+
+**Q20. How is a node inserted at a specified position?**
+
+Ans: Locate the required position and update the previous and next references of the adjacent nodes.
+
+**Q21. What is the time complexity of insertion at an arbitrary position?**
+
+Ans: O(n), including traversal.
+
+**Q22. How is the first node deleted?**
+
+Ans: Move head to the next node and set its previous reference to null. If no nodes remain, set both head and tail to null.
+
+**Q23. What is the time complexity of deleting the first node?**
+
+Ans: O(1).
+
+**Q24. How is the last node deleted?**
+
+Ans: Move tail to the previous node and set its next reference to null. If no nodes remain, set both head and tail to null.
+
+**Q25. What is the time complexity of deleting the last node when tail is maintained?**
+
+Ans: O(1).
+
+**Q26. How is a middle node deleted?**
+
+Ans: Connect its previous node directly to its next node and update both references.
+
+**Q27. What is the time complexity of deletion by value?**
+
+Ans: O(n), because searching may require traversal.
+
+**Q28. What is the time complexity of deleting a known middle node?**
+
+Ans: O(1), when a direct reference to that node is already available.
+
+**Q29. What happens when the only node is deleted?**
+
+Ans: Both head and tail become null.
+
+**Q30. Can a Doubly Linked List contain duplicate values?**
+
+Ans: Yes.
+
+**Q31. Which occurrence is removed by deleteValue() in this implementation?**
+
+Ans: The first occurrence.
+
+**Q32. What is the time complexity of searching a Doubly Linked List?**
+
+Ans: O(n) in the worst case.
+
+**Q33. What is the storage complexity of a Doubly Linked List?**
+
+Ans: O(n).
+
+**Q34. Why does a Doubly Linked List require more memory than a Singly Linked List?**
+
+Ans: Each node contains an additional previous reference.
+
+**Q35. What are the advantages of a Doubly Linked List?**
+
+Ans: Bidirectional traversal, efficient insertion and deletion at both ends, and easier removal of known nodes.
+
+**Q36. What are the disadvantages of a Doubly Linked List?**
+
+Ans: Additional memory overhead and more complex reference management.
+
+**Q37. What are the applications of a Doubly Linked List?**
+
+Ans: Browser navigation, playlists, undo-redo systems, deque implementation and LRU caches.
+
+**Q38. What is an LRU cache?**
+
+Ans: A Least Recently Used cache removes the least recently accessed item when its capacity is exceeded.
+
+**Q39. Why are Doubly Linked Lists used in LRU caches?**
+
+Ans: They allow efficient removal and repositioning of known nodes, typically combined with a hash map.
+
+**Q40. What is a queue?**
+
+Ans: A linear data structure that follows the First In First Out principle.
+
+**Q41. What is the full form of FIFO?**
+
+Ans: First In First Out.
+
+**Q42. Can a queue be implemented using a linked list?**
+
+Ans: Yes, by maintaining front and rear references.
+
+**Q43. What does front represent in a Linked List Queue?**
+
+Ans: A reference to the first node.
+
+**Q44. What does rear represent in a Linked List Queue?**
+
+Ans: A reference to the last node.
+
+**Q45. What is enqueue?**
+
+Ans: Inserting a new element at the rear of the queue.
+
+**Q46. What is dequeue?**
+
+Ans: Removing an element from the front of the queue.
+
+**Q47. What is the time complexity of enqueue using a linked list?**
+
+Ans: O(1), when the rear reference is maintained.
+
+**Q48. What is the time complexity of dequeue using a linked list?**
+
+Ans: O(1).
+
+**Q49. What is the peek operation?**
+
+Ans: Retrieving the front element without removing it.
+
+**Q50. What is the time complexity of peek?**
+
+Ans: O(1).
+
+**Q51. How do you check whether a Linked List Queue is empty?**
+
+Ans: By checking whether front is null.
+
+**Q52. What happens when the last queue element is removed?**
+
+Ans: Both front and rear are set to null.
+
+**Q53. Why must rear be reset when the last element is removed?**
+
+Ans: To maintain a consistent empty state and prevent rear from referring to a removed node.
+
+**Q54. What is queue underflow?**
+
+Ans: Attempting to remove an element from an empty queue.
+
+**Q55. Does a Linked List Queue require a predefined capacity?**
+
+Ans: No. It grows dynamically according to available memory.
+
+**Q56. Can a Linked List Queue experience false overflow?**
+
+Ans: No. It does not depend on fixed array positions.
+
+**Q57. What is the time complexity of displaying a Linked List Queue?**
+
+Ans: O(n).
+
+**Q58. What is the difference between a Linked List Stack and a Linked List Queue?**
+
+Ans: A stack follows LIFO and performs insertion and deletion at the top. A queue follows FIFO and inserts at the rear while deleting from the front.
+
+**Q59. What are the applications of a Linked List Queue?**
+
+Ans: CPU scheduling, BFS, printer scheduling, network communication and task management.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement a Doubly Linked List and a Queue using Linked List in Java and understand dynamic node management, bidirectional traversal and FIFO operations.
